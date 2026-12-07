@@ -34,6 +34,9 @@ api/main.py
 api/simulation_service.py
 api/static/dashboard.html
 api/static/demo.html
+audit/README.md
+audit/TECHNICAL_DEBT.md
+audit/repository_audit.json
 backtest_engine/v2/__init__.py
 backtest_engine/v2/runner.py
 compose.demo.yaml
@@ -202,6 +205,7 @@ research_engine/factor_return.py
 research_engine/factor_series.py
 research_engine/factor_stability.py
 risk_engine/__init__.py
+scripts/audit_repository.py
 scripts/check_public_snapshot.py
 scripts/docker_diagnostics.py
 scripts/export_public_snapshot.py
@@ -244,6 +248,7 @@ tests/test_docker_diagnostics.py
 tests/test_factor_kernel.py
 tests/test_portfolio_risk.py
 tests/test_public_snapshot_policy.py
+tests/test_repository_audit.py
 tests/test_risk_engine.py
 tests/test_smoke_demo.py
 tests/test_walk_forward.py
