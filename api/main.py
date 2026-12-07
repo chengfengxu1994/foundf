@@ -47,6 +47,7 @@ from api.dashboard_service import (
 from api.auth import AuthManager
 from api.simulation_service import build_simulation_dashboard
 from api.backtest_service import build_backtest_compare
+from api.demo_service import DemoResultError, load_demo_result
 from data_provider.external_intelligence import external_source_status
 from foundf_db.event_store import InvestmentEventStore
 from foundf_db.research_report_store import ResearchReportStore
@@ -62,7 +63,7 @@ REPORTS = ROOT / "reports/reconciliation"
 SIM_REVIEW_REPORTS = ROOT / "reports/sim_review"
 CONFIG = ROOT / "config"
 
-app = FastAPI(title="FoundF Portfolio API", version="0.2.0")
+app = FastAPI(title="FoundF Portfolio API", version="0.1.0-dev.0")
 cors_origins = [
     item.strip()
     for item in os.getenv("FOUNDF_CORS_ORIGINS", "").split(",")
@@ -209,7 +210,25 @@ async def stop_market_watch_collector() -> None:
 
 @app.get("/api/status")
 def status():
-    return {"status": "ok", "version": "0.2.0", "date": date.today().isoformat()}
+    return {"status": "ok", "version": "0.1.0-dev.0", "date": date.today().isoformat()}
+
+
+@app.get("/api/demo")
+def synthetic_demo_result():
+    """Return only the reviewed synthetic demo projection, never account data."""
+    try:
+        return load_demo_result(Path(os.getenv("FOUNDF_DATA_ROOT", ROOT / "data")))
+    except DemoResultError as exc:
+        status_code = 404 if exc.code == "DEMO_NOT_INITIALIZED" else 409
+        return JSONResponse(
+            status_code=status_code,
+            content={
+                "status": exc.code,
+                "detail": "Run 'python -m foundf_demo run' with the same data root.",
+                "synthetic": True,
+                "research_only": True,
+            },
+        )
 
 
 @app.get("/api/auth/status")
@@ -529,6 +548,14 @@ def positions():
     return snap
 
 # ── Dashboard HTML ──────────────────────────────────
+
+@app.get("/demo", response_class=HTMLResponse)
+def synthetic_demo_dashboard():
+    html = Path(__file__).parent / "static" / "demo.html"
+    if not html.is_file():
+        raise HTTPException(status_code=404, detail="Demo dashboard not installed")
+    return HTMLResponse(html.read_text(encoding="utf-8"))
+
 
 @app.get("/", response_class=HTMLResponse)
 def dashboard():

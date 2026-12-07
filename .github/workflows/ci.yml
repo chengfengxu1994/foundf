@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: python scripts/check_public_snapshot.py
+      - run: python -m pip check
+      - run: docker compose config --quiet
+      - run: docker compose -f docker-compose.yml -f compose.demo.yaml config --quiet
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.12"
+            coverage: true
+          - os: windows-latest
+            python: "3.12"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest -q -m "not integration"
+      - name: Integration tests
+        run: python -m pytest -q -m integration
+      - name: Repository-wide coverage (reported without a cosmetic threshold)
+        if: matrix.coverage
+        run: >-
+          python -m pytest -q
+          --cov=. --cov-report=term-missing --cov-report=xml --cov-report=json
+      - uses: actions/upload-artifact@v4
+        if: matrix.coverage
+        with:
+          name: repository-coverage
+          path: |
+            coverage.xml
+            coverage.json
+          if-no-files-found: error
+
+  demo-smoke:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      MARKET_WATCH_ENABLED: "false"
+      FOUNDF_AUTOMATION_ENABLED: "false"
+      FOUNDF_DATA_ROOT: data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m foundf_demo run
+      - run: python -m foundf_demo health
+      - name: Exercise real HTTP endpoints
+        run: |
+          python -m uvicorn api.main:app --host 127.0.0.1 --port 18000 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          python scripts/smoke_demo.py
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build all published image entry points
+        run: |
+          docker build -f Dockerfile -t foundf-public-full:ci .
+          docker build -f deploy/runtime/Dockerfile -t foundf-public-runtime:ci .
+          docker build -f deploy/dashboard/Dockerfile -t foundf-public-demo:ci .
+      - name: Initialize synthetic data and run the dashboard container
+        run: |
+          docker volume create foundf-ci-demo
+          docker run --rm -v foundf-ci-demo:/app/data foundf-public-demo:ci \
+            python -m foundf_demo run --root /app/data/demo
+          docker run -d --name foundf-ci-demo-api \
+            -p 127.0.0.1:18000:8000 \
+            -e FOUNDF_DATA_ROOT=/app/data \
+            -e MARKET_WATCH_ENABLED=false \
+            -e FOUNDF_AUTOMATION_ENABLED=false \
+            -v foundf-ci-demo:/app/data \
+            foundf-public-demo:ci
+          python scripts/smoke_demo.py
+      - name: Clean up isolated CI resources
+        if: always()
+        run: |
+          docker rm -f foundf-ci-demo-api 2>/dev/null || true
+          docker volume rm foundf-ci-demo 2>/dev/null || true

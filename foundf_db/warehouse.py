@@ -71,12 +71,14 @@ class Warehouse:
     # ── 数据操作 ───────────────────────────────────────────
 
     def insert(self, table: str, rows: list[dict[str, Any]], conflict_strategy: str = "ignore") -> int:
-        """批量插入字典列表到指定表。返回插入行数。
+        """批量插入字典列表到指定表。返回提交尝试的行数。
 
         conflict_strategy:
             'ignore' — 冲突时跳过（INSERT OR IGNORE，默认）
             'replace' — 冲突时替换（INSERT OR REPLACE）
         """
+        if conflict_strategy not in {"ignore", "replace"}:
+            raise ValueError("conflict_strategy must be 'ignore' or 'replace'")
         if not rows:
             return 0
         columns = list(rows[0].keys())

@@ -11,11 +11,20 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
 from .base import DailyPrice, ProviderHealth
+
+
+def _is_finite_number(value: Any) -> bool:
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    )
 
 
 class DataValidationError(Exception):
@@ -76,14 +85,18 @@ class DataValidator:
             result.add_error("日线数据为空")
             return result
 
-        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        today = datetime.now(timezone.utc).date()
 
         # 1. 价格异常检查
         for i in range(1, len(prices)):
             result.total_checks += 1
             prev_close = prices[i - 1].close
             curr_close = prices[i].close
-            if prev_close <= 0:
+            if (
+                not _is_finite_number(prev_close)
+                or not _is_finite_number(curr_close)
+                or prev_close <= 0
+            ):
                 continue
             change = abs(curr_close - prev_close) / prev_close
             if change > self.MAX_DAILY_CHANGE:
@@ -95,32 +108,47 @@ class DataValidator:
         # 2. 未来日期检查
         for p in prices:
             result.total_checks += 1
-            if p.date > today:
+            try:
+                price_date = datetime.strptime(p.date, "%Y-%m-%d").date()
+            except (TypeError, ValueError):
+                result.add_error(f"日期格式无效: {p.symbol} {p.date}")
+                continue
+            if price_date > today:
                 result.add_error(f"未来日期数据: {p.symbol} {p.date} > {today}")
 
         # 3. 重复日期检查
         dates = [p.date for p in prices]
         if len(dates) != len(set(dates)):
             dupes = {d for d in dates if dates.count(d) > 1}
-            for d in sorted(dupes):
+            for d in sorted(dupes, key=str):
                 result.add_warning(f"重复日期 {d}: {prices[0].symbol}")
 
-        # 4. 价格负值检查
+        # 4. 有限值、价格与成交量合法性检查
         for p in prices:
             result.total_checks += 1
+            numeric = (p.open, p.high, p.low, p.close, p.volume)
+            if any(not _is_finite_number(value) for value in numeric):
+                result.add_error(f"价格或成交量不是有限数值: {p.symbol} {p.date}")
+                continue
             if p.close <= 0:
                 result.add_error(f"价格为负/零: {p.symbol} {p.date} close={p.close}")
+            if p.volume < 0:
+                result.add_error(f"成交量为负: {p.symbol} {p.date}")
             if p.high < p.low:
                 result.add_warning(f"最高价<最低价: {p.symbol} {p.date}")
 
         # 5. 成交量异常
-        volumes = [p.volume for p in prices if p.volume > 0]
+        volumes = [p.volume for p in prices if _is_finite_number(p.volume) and p.volume > 0]
         if len(volumes) >= 10:
             mean_vol = sum(volumes) / len(volumes)
             std_vol = (sum((v - mean_vol) ** 2 for v in volumes) / len(volumes)) ** 0.5
             for p in prices:
                 result.total_checks += 1
-                if p.volume > mean_vol + 5 * std_vol and std_vol > 0:
+                if (
+                    _is_finite_number(p.volume)
+                    and p.volume > mean_vol + 5 * std_vol
+                    and std_vol > 0
+                ):
                     result.add_warning(f"成交量异常: {p.symbol} {p.date} vol={p.volume:.0f}")
 
         # 6. 连续缺失检查（如果传入的日期不连续）
@@ -135,8 +163,10 @@ class DataValidator:
         # 7. OHLC 关系检查
         for p in prices:
             result.total_checks += 1
-            if not (p.low <= p.close <= p.high and p.low <= p.open <= p.high):
-                result.add_warning(f"OHLC 逻辑异常: {p.symbol} {p.date}")
+            numeric = (p.open, p.high, p.low, p.close)
+            if all(_is_finite_number(value) for value in numeric):
+                if not (p.low <= p.close <= p.high and p.low <= p.open <= p.high):
+                    result.add_warning(f"OHLC 逻辑异常: {p.symbol} {p.date}")
 
         return result
 

@@ -67,6 +67,14 @@ def score_symbol(
         （value/quality/growth/momentum/risk/volatility/downside_vol/last_price），
         value_source ∈ {"real", "proxy"}。
     """
+    closes = np.asarray(closes, dtype=float)
+    if (
+        closes.ndim != 1
+        or closes.size == 0
+        or not np.all(np.isfinite(closes))
+        or np.any(closes <= 0)
+    ):
+        raise ValueError("closes must be a non-empty 1D series of finite and positive prices")
     value, value_src = _value_score(closes, valuation)
     factors = {
         "value": value,

@@ -1,6 +1,6 @@
 __pycache__/
 *.py[cod]
-.venv/
+.venv*/
 venv/
 .env
 .env.*
@@ -15,6 +15,9 @@ config/investing_authorized.json
 config/*local*.json
 .pytest_cache/
 .coverage
+coverage.xml
+coverage.json
+htmlcov/
 .mypy_cache/
 *.log
 

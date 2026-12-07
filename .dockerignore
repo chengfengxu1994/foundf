@@ -1,6 +1,10 @@
 # FoundF — .dockerignore
 .git/
+.github/
 .gitignore
+.agent-artifacts/
+.venv*/
+venv/
 .secrets/
 .env
 .env.*
@@ -23,8 +27,14 @@ Thumbs.db
 *.zip
 *.parquet
 *.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+*.db
 data/
 reports/
+tests/
+docs/
 
 # Temp
 tmp/

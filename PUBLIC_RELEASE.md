@@ -1,7 +1,13 @@
-# Release contents
+# Public release boundary
 
-This snapshot was assembled from a positive file allowlist and starts with new Git history.
+The initial public snapshot was assembled from a positive file allowlist and started with new Git history on 2026-09-01. It was not a mirror of private production history.
 
-Included: application framework, example configuration, Docker/API scaffolding, investment research engines, and simulated-phone control adapters.
+Included: application framework, example configuration, Docker/API scaffolding, investment research engines, and simulation-only adapters.
 
-Excluded: all databases and datasets, generated reports, runtime artifacts, personal project records, real-account integrations, credentials, passwords, tokens, device identifiers, and local deployment addresses.
+Excluded: databases and datasets, generated reports, runtime artifacts, personal project records, real-account integrations, credentials, device identifiers, private addresses, and operational handoff notes.
+
+The current development branch adds a deterministic synthetic demo, real tests, community documentation, and CI. Synthetic source code and a reviewed synthetic Dashboard screenshot are included; generated demo databases and results remain ignored.
+
+No formal version tag or GitHub Release exists yet. See `CHANGELOG.md`, `ROADMAP.md`, and `docs/RELEASING.md`. A source license remains subject to explicit maintainer approval.
+
+Use `docs/PUBLIC_SYNC.md` and `public-sync-allowlist.txt` for subsequent private-to-public changes. Never import private Git history or force-push the public branch.

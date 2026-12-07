@@ -1,0 +1,38 @@
+volumes:
+  foundf-demo-data:
+
+services:
+  demo-init:
+    image: foundf-public-demo:local
+    build:
+      context: .
+      dockerfile: deploy/dashboard/Dockerfile
+    user: "${FOUNDF_RUNTIME_UID:-1000}:${FOUNDF_RUNTIME_GID:-1000}"
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    volumes:
+      - foundf-demo-data:/app/data
+    environment:
+      PYTHONPATH: /app
+      FOUNDF_DATA_ROOT: /app/data
+      FOUNDF_DEMO_ROOT: /app/data/demo
+      FOUNDF_AUTOMATION_ENABLED: "false"
+      MARKET_WATCH_ENABLED: "false"
+    command: ["python", "-m", "foundf_demo", "run", "--root", "/app/data/demo"]
+
+  api:
+    volumes:
+      - foundf-demo-data:/app/data
+    depends_on:
+      demo-init:
+        condition: service_completed_successfully
+    environment:
+      FOUNDF_DATA_ROOT: /app/data
+      FOUNDF_DEMO_ROOT: /app/data/demo
+      FOUNDF_AUTOMATION_ENABLED: "false"
+      MARKET_WATCH_ENABLED: "false"
+      MARKET_WATCH_MUTATIONS_ENABLED: "false"

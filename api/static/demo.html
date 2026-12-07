@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoundF · Synthetic research demo</title>
+  <style>
+    :root { color-scheme: dark; --bg:#08111f; --panel:#101c2e; --line:#24344a; --text:#edf4ff; --muted:#91a3bb; --cyan:#53d8c3; --blue:#79a8ff; --red:#ff8d92; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(circle at 90% 0,#132b43 0,transparent 35%),var(--bg); color:var(--text); font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:1180px; margin:auto; padding:36px 28px 48px; }
+    header { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; border-bottom:1px solid var(--line); padding-bottom:26px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:750; letter-spacing:.02em; font-size:20px; }
+    .mark { display:grid; place-items:center; width:38px; height:38px; border:1px solid #3b7c7b; border-radius:11px; color:var(--cyan); background:#102d35; }
+    h1 { font-size:clamp(28px,4vw,44px); line-height:1.15; letter-spacing:-.035em; margin:24px 0 12px; max-width:760px; }
+    h2 { font-size:18px; margin:0 0 16px; }
+    p { margin:0; color:var(--muted); }
+    .lede { max-width:760px; font-size:16px; }
+    .badge { display:inline-flex; align-items:center; gap:8px; border:1px solid #37685f; background:#102a2b; color:#8ce9d6; border-radius:999px; padding:7px 12px; font-size:11px; font-weight:750; letter-spacing:.09em; white-space:nowrap; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--cyan); }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:26px 0; }
+    .card,.panel { background:linear-gradient(145deg,rgba(19,34,54,.96),rgba(13,25,41,.96)); border:1px solid var(--line); border-radius:16px; }
+    .card { padding:20px; }
+    .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+    .value { font-size:28px; font-weight:720; margin-top:5px; font-variant-numeric:tabular-nums; }
+    .sub { color:var(--muted); font-size:12px; }
+    .grid { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; }
+    .panel { padding:22px; margin-bottom:18px; overflow:hidden; }
+    .panel-head { display:flex; justify-content:space-between; gap:16px; align-items:center; margin-bottom:12px; }
+    .panel-head h2 { margin:0; }
+    .pill { color:var(--blue); background:#152a49; border-radius:6px; padding:3px 8px; font-size:11px; }
+    table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+    th { color:var(--muted); text-align:right; font-weight:500; font-size:11px; text-transform:uppercase; letter-spacing:.05em; padding:9px 6px; border-bottom:1px solid var(--line); }
+    td { padding:10px 6px; border-bottom:1px solid rgba(36,52,74,.65); text-align:right; }
+    th:first-child,td:first-child { text-align:left; }
+    tr:last-child td { border-bottom:0; }
+    .symbol { font-weight:650; }
+    .weight { display:inline-block; min-width:58px; color:var(--cyan); }
+    .bar-row { display:grid; grid-template-columns:126px 1fr 76px; align-items:center; gap:10px; margin:14px 0; font-size:12px; }
+    .track { height:9px; background:#1c2c41; border-radius:8px; overflow:hidden; }
+    .fill { height:100%; border-radius:8px; background:var(--blue); min-width:2px; }
+    .negative { color:var(--red); }
+    .positive { color:var(--cyan); }
+    .protocol { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:20px; }
+    .step { position:relative; padding:16px 10px; border-top:2px solid #315272; text-align:center; color:var(--muted); font-size:12px; }
+    .step strong { display:block; color:var(--text); margin-bottom:3px; }
+    .step:after { content:"→"; position:absolute; right:-9px; top:12px; color:var(--cyan); }
+    .step:last-child:after { content:""; }
+    ul { margin:0; padding-left:19px; color:var(--muted); }
+    li { margin:7px 0; }
+    code,pre { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    pre { white-space:pre-wrap; color:#b9c9dc; background:#081321; border:1px solid var(--line); border-radius:10px; padding:14px; margin-top:14px; font-size:12px; }
+    footer { color:var(--muted); border-top:1px solid var(--line); padding-top:18px; font-size:12px; display:flex; justify-content:space-between; gap:16px; }
+    a { color:var(--cyan); }
+    #status { margin-top:18px; }
+    .error { color:var(--red); }
+    @media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}header{display:block}.badge{margin-top:18px}.protocol{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:500px){main{padding:22px 16px}.cards{grid-template-columns:1fr 1fr}.card{padding:15px}.value{font-size:23px}.bar-row{grid-template-columns:100px 1fr 65px}.scroll{overflow-x:auto}table{min-width:560px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="brand"><span class="mark">F</span> FoundF <span style="color:var(--muted);font-weight:450">/ research console</span></div>
+      <h1>Evidence before execution.<br>Synthetic data, real computation.</h1>
+      <p class="lede">A reproducible tour of FoundF’s Python + DuckDB research path: deterministic inputs, cross-sectional factors, capped portfolio weights and point-in-time walk-forward evidence.</p>
+    </div>
+    <div class="badge"><span class="dot"></span> SYNTHETIC · NO API KEYS</div>
+  </header>
+
+  <div id="status" role="status">Loading the local demo artifact…</div>
+  <div id="content" hidden>
+    <section class="cards" aria-label="Dataset summary">
+      <div class="card"><div class="label">Synthetic rows</div><div class="value" id="rows">—</div><div class="sub" id="dataset">—</div></div>
+      <div class="card"><div class="label">Research universe</div><div class="value" id="assets">—</div><div class="sub">8 assets + 1 benchmark</div></div>
+      <div class="card"><div class="label">OOS windows</div><div class="value" id="windows">—</div><div class="sub">12m train / 3m test</div></div>
+      <div class="card"><div class="label">Cost assumption</div><div class="value">17.5 <span style="font-size:13px">bps</span></div><div class="sub">Per unit of one-sided turnover</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Point-in-time research protocol</h2><span class="pill" id="asof">—</span></div>
+      <div class="protocol">
+        <div class="step"><strong>01 · Ingest</strong>Versioned DuckDB rows</div>
+        <div class="step"><strong>02 · Score</strong>Five factor buckets</div>
+        <div class="step"><strong>03 · Constrain</strong>Caps, cash and correlation</div>
+        <div class="step"><strong>04 · Validate</strong>Next-session execution</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head"><h2>Latest synthetic factor ranking</h2><span class="pill">PRICE-PROXY INPUTS</span></div>
+        <div class="scroll"><table>
+          <thead><tr><th>Symbol</th><th>Score</th><th>Value</th><th>Quality</th><th>Risk</th><th>Weight</th></tr></thead>
+          <tbody id="factor-rows"></tbody>
+        </table></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Walk-forward windows</h2><span class="pill">NET OF COST</span></div>
+        <div id="window-rows"></div>
+        <p class="sub">Bars show absolute net synthetic return per out-of-sample window. They are execution evidence, not a performance claim.</p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Deliberate boundaries</h2>
+      <ul id="limitations"></ul>
+    </section>
+    <footer><span>Schema <span id="schema">—</span> · Dataset SHA-256 verified locally</span><span>Research only · No account connection · No order routing</span></footer>
+  </div>
+  <pre id="recovery" hidden>python -m foundf_demo run
+python -m foundf_demo health
+uvicorn api.main:app --host 127.0.0.1 --port 8000</pre>
+</main>
+<script>
+const number = new Intl.NumberFormat('en-US');
+const percent = value => `${(value * 100).toFixed(2)}%`;
+async function load() {
+  const status = document.getElementById('status');
+  try {
+    const response = await fetch('/api/demo', {headers:{'Accept':'application/json'}});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || data.status || 'Demo unavailable');
+    document.getElementById('rows').textContent = number.format(data.dataset.rows);
+    document.getElementById('dataset').textContent = data.dataset.id;
+    document.getElementById('assets').textContent = data.dataset.assets.length;
+    document.getElementById('windows').textContent = data.walk_forward.windows.length;
+    document.getElementById('asof').textContent = `AS OF ${data.factors.as_of}`;
+    document.getElementById('schema').textContent = data.schema_version;
+    document.getElementById('factor-rows').innerHTML = data.factors.selected.map(row => `<tr><td class="symbol">${row.symbol}</td><td>${row.score.toFixed(4)}</td><td>${row.factors.value.toFixed(3)}</td><td>${row.factors.quality.toFixed(3)}</td><td>${row.factors.risk.toFixed(3)}</td><td class="weight">${percent(row.target_weight)}</td></tr>`).join('');
+    const windows = data.walk_forward.windows;
+    const maximum = Math.max(...windows.map(row => Math.abs(row.net_return)), 0.0001);
+    document.getElementById('window-rows').innerHTML = windows.map(row => {
+      const value = row.net_return;
+      return `<div class="bar-row"><span>${row.test_start.slice(0,7)}</span><div class="track"><div class="fill" style="width:${Math.abs(value) / maximum * 100}%;background:${value >= 0 ? 'var(--cyan)' : 'var(--red)'}"></div></div><strong class="${value >= 0 ? 'positive' : 'negative'}">${percent(value)}</strong></div>`;
+    }).join('');
+    document.getElementById('limitations').innerHTML = data.limitations.map(item => `<li>${item}</li>`).join('');
+    status.hidden = true;
+    document.getElementById('content').hidden = false;
+    document.title = `FoundF · ${windows.length} synthetic OOS windows`;
+  } catch (error) {
+    status.className = 'error';
+    status.textContent = `Demo not initialized: ${error.message}`;
+    document.getElementById('recovery').hidden = false;
+  }
+}
+load();
+</script>
+</body>
+</html>

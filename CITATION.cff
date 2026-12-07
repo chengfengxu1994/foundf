@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use FoundF, please cite the public software repository."
+title: "FoundF: Auditable local-first investment research with Python and DuckDB"
+type: software
+repository-code: "https://github.com/chengfengxu1994/foundf"
+url: "https://github.com/chengfengxu1994/foundf"
+authors:
+  - name: "chengfengxu1994"
+    website: "https://github.com/chengfengxu1994"
+abstract: "FoundF is a pre-1.0 research framework with DuckDB data contracts, factor calculations, point-in-time walk-forward evidence, portfolio risk calculations, and a deterministic synthetic demo."
+keywords:
+  - investment-research
+  - duckdb
+  - walk-forward
+  - factor-analysis
+  - portfolio-risk
