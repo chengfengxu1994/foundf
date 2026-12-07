@@ -76,7 +76,10 @@ def test_aligned_beta_uses_only_shared_dates_and_consecutive_returns():
     shared_benchmark = np.array([20.0, 22.0, 23.1, 24.5])
     asset_returns = np.diff(shared_asset) / shared_asset[:-1]
     benchmark_returns = np.diff(shared_benchmark) / shared_benchmark[:-1]
-    expected = np.cov(asset_returns, benchmark_returns)[0, 1] / np.var(benchmark_returns)
+    # OLS slope on paired returns. The common covariance/variance divisor cancels.
+    asset_dev = asset_returns - asset_returns.mean()
+    benchmark_dev = benchmark_returns - benchmark_returns.mean()
+    expected = np.dot(asset_dev, benchmark_dev) / np.dot(benchmark_dev, benchmark_dev)
     assert kernel.aligned_beta_from_closes(asset, benchmark) == pytest.approx(expected)
 
 
