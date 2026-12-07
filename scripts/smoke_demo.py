@@ -17,6 +17,8 @@ def get(url: str) -> tuple[int, bytes]:
         return exc.code, exc.read()
     except urllib.error.URLError as exc:
         return 0, str(exc.reason).encode("utf-8", errors="replace")
+    except (ConnectionError, TimeoutError) as exc:
+        return 0, str(exc).encode("utf-8", errors="replace")
 
 
 def main() -> int:

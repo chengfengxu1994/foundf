@@ -243,6 +243,7 @@ tests/test_factor_kernel.py
 tests/test_portfolio_risk.py
 tests/test_public_snapshot_policy.py
 tests/test_risk_engine.py
+tests/test_smoke_demo.py
 tests/test_walk_forward.py
 tests/test_warehouse.py
 universe_manager/__init__.py
