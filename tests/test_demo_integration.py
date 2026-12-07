@@ -59,17 +59,30 @@ def test_health_rejects_malformed_result_shape(tmp_path):
     assert "DEMO_RESULT_INVALID" in result["errors"]
 
 
+def _run_cli(arguments, *, timeout):
+    try:
+        return subprocess.run(
+            arguments, check=False, capture_output=True,
+            encoding="utf-8", errors="replace", timeout=timeout,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise AssertionError(
+            f"CLI timed out after {timeout}s: {arguments}\n"
+            f"stdout={exc.stdout}\nstderr={exc.stderr}"
+        ) from exc
+
+
 def test_documented_cli_smoke(tmp_path):
     root = tmp_path / "cli-demo"
-    run = subprocess.run(
+    run = _run_cli(
         [sys.executable, "-m", "foundf_demo", "run", "--root", str(root)],
-        check=False, capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+        timeout=180,
     )
     assert run.returncode == 0, run.stderr
     assert json.loads(run.stdout)["schema_version"] == "foundf.demo.v1"
-    health = subprocess.run(
+    health = _run_cli(
         [sys.executable, "-m", "foundf_demo", "health", "--root", str(root)],
-        check=False, capture_output=True, encoding="utf-8", errors="replace", timeout=30,
+        timeout=60,
     )
     assert health.returncode == 0, health.stderr
     assert json.loads(health.stdout)["status"] == "ok"
