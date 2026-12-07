@@ -34,6 +34,7 @@ api/main.py
 api/simulation_service.py
 api/static/dashboard.html
 api/static/demo.html
+audit/NUMERICAL_CORRECTNESS.md
 audit/README.md
 audit/TECHNICAL_DEBT.md
 audit/repository_audit.json
@@ -111,6 +112,9 @@ docs/README.md
 docs/RELEASING.md
 docs/assets/dashboard-demo.png
 factor_engine/__init__.py
+foundf/__init__.py
+foundf/metrics.py
+foundf/py.typed
 foundf_db/__init__.py
 foundf_db/backup.py
 foundf_db/broker_simulation_archive.py
@@ -246,6 +250,8 @@ tests/test_data_validation.py
 tests/test_demo_integration.py
 tests/test_docker_diagnostics.py
 tests/test_factor_kernel.py
+tests/test_metrics_properties.py
+tests/test_metrics_reference.py
 tests/test_portfolio_risk.py
 tests/test_public_snapshot_policy.py
 tests/test_repository_audit.py

@@ -86,7 +86,7 @@ def aligned_beta_from_closes(
     benchmark_variance = float(np.var(benchmark_returns))
     if benchmark_variance <= 1e-12:
         return None
-    return float(np.cov(asset_returns, benchmark_returns)[0, 1] / benchmark_variance)
+    return float(np.cov(asset_returns, benchmark_returns, ddof=0)[0, 1] / benchmark_variance)
 
 
 def score_symbol(
