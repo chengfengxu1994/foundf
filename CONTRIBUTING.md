@@ -81,4 +81,4 @@ For changes affecting multiple platforms, say exactly which OS/Python combinatio
 - Include no performance or return claim unless the input, methodology, and reproducible evidence are included and clearly labeled.
 - Ensure CI and Security workflows pass. The maintainers may request additional reproduction evidence.
 
-By submitting a contribution, you confirm that you have the right to submit it and agree that it may be distributed under the project license once that license is formally adopted. Until then, maintainers may ask you to restate this confirmation before merging.
+By submitting a contribution, you confirm that you have the right to submit it and agree that it may be distributed under the project’s Apache-2.0 license, without additional terms. Preserve existing attribution notices and disclose any third-party material and its license in the pull request.

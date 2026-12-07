@@ -6,7 +6,7 @@ This roadmap describes maintenance priorities, not promised delivery dates or in
 
 Target: a legally licensed, fresh-cloneable research snapshot with credible CI.
 
-- Resolve source ownership review and obtain explicit maintainer approval for the project license.
+- Keep the maintainer-approved Apache-2.0 license, NOTICE, and third-party obligations aligned with every public export.
 - Merge and review the no-key demo, test suite, Docker deployment, and community documentation.
 - Keep all CI badges tied to actual workflow runs and publish measured coverage artifacts.
 - Add recorded-response contract tests for provider parsing and malformed upstream responses.

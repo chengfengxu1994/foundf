@@ -1,5 +1,7 @@
 # Third-party notices
 
+FoundF source code and documentation are licensed under Apache-2.0; see `LICENSE` and `NOTICE`.
+
 FoundF source files in this public snapshot do not intentionally vendor third-party source code. The Contributor Covenant text in `CODE_OF_CONDUCT.md` is adapted from Contributor Covenant 2.1 under CC BY 4.0; attribution is included in that file.
 
 ## Direct Python runtime dependencies

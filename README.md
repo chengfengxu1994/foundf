@@ -7,7 +7,7 @@
 [![CI](https://github.com/chengfengxu1994/foundf/actions/workflows/ci.yml/badge.svg)](https://github.com/chengfengxu1994/foundf/actions/workflows/ci.yml)
 [![Security](https://github.com/chengfengxu1994/foundf/actions/workflows/security.yml/badge.svg)](https://github.com/chengfengxu1994/foundf/actions/workflows/security.yml)
 
-> **Project status:** pre-1.0 development snapshot. The synthetic demo and its test suite are runnable; production investment workflows are not claimed as validated. No formal public Release has been published. A source license is pending explicit maintainer approval; see [License status](#license-status).
+> **Project status:** pre-1.0 development snapshot. The synthetic demo and its test suite are runnable; production investment workflows are not claimed as validated. No formal public Release has been published. FoundF is licensed under [Apache-2.0](LICENSE); see [License](#license) and [NOTICE](NOTICE).
 
 ## Why FoundF?
 
@@ -186,6 +186,6 @@ CI publishes measured repository-wide coverage artifacts without a cosmetic perc
 
 Maintainer: [@chengfengxu1994](https://github.com/chengfengxu1994).
 
-## License status
+## License
 
-No formal license grant is included until the maintainer confirms ownership and approves a license. Apache-2.0 is the recommended option under evaluation because of its permissive terms and explicit patent grant. Until that confirmation, the public source is viewable but no additional open-source rights are asserted. Dependency licenses remain with their respective owners.
+FoundF source code and documentation are licensed under the [Apache License 2.0](LICENSE), following the maintainer’s explicit Apache-2.0 selection and the public ownership/third-party review. Attribution and applicable notices are retained in [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Third-party dependency and data-service licenses remain with their respective owners; the project license does not grant market-data or brokerage-record rights.

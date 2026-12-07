@@ -6,6 +6,7 @@ All notable public changes are documented here. The project intends to follow [S
 
 ### Added
 
+- Apache-2.0 LICENSE and NOTICE after explicit maintainer license selection and public ownership/third-party review.
 - Deterministic, no-key synthetic demo with isolated DuckDB initialization, factor calculation, walk-forward evidence, and read-only health checks.
 - Read-only `/api/demo` endpoint and `/demo` research dashboard, plus an actual browser-captured synthetic screenshot.
 - Lightweight Dashboard/Demo image and Compose initialization flow using an isolated named volume.

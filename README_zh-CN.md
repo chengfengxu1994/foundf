@@ -4,7 +4,7 @@
 
 [English README](README.md) · [可复现 Demo](docs/DEMO.md) · [贡献指南](CONTRIBUTING.md) · [路线图](ROADMAP.md)
 
-> 当前为 pre-1.0 开发快照。合成数据 Demo 与对应测试已经可以运行，但这不等于生产投资流程已经验收。项目尚未发布正式 Release。源码许可证仍需维护者明确确认，详见“许可证状态”。
+> 当前为 pre-1.0 开发快照。合成数据 Demo 与对应测试已经可以运行，但这不等于生产投资流程已经验收。项目尚未发布正式 Release。FoundF 采用 [Apache-2.0](LICENSE) 许可证，详见[许可证](#许可证)与 [NOTICE](NOTICE)。
 
 ## 解决什么问题
 
@@ -183,6 +183,6 @@ CI 会发布实际测得的全仓库覆盖率工件，不设粉饰数字的高�
 
 维护者：[@chengfengxu1994](https://github.com/chengfengxu1994)。
 
-## 许可证状态
+## 许可证
 
-在维护者确认源码所有权并明确批准前，仓库不包含正式许可证授权。当前优先评估 Apache-2.0，因为它既宽松又包含明确专利授权。在确认之前，公开源码仅供查看，不声明额外开源使用权。第三方依赖的许可证仍归各自项目所有。
+FoundF 源码与文档采用 [Apache License 2.0](LICENSE)。维护者已明确选择 Apache-2.0，并已完成公开源码归属与第三方许可复核。归属与必要声明见 [NOTICE](NOTICE) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。第三方依赖与数据服务的许可证仍归各自项目所有；本项目许可证不授予市场数据或券商记录的使用权。
