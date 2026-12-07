@@ -9,7 +9,7 @@ License identifiers below were checked against installed package metadata during
 | Package | Reported license | Upstream |
 | --- | --- | --- |
 | pandas | BSD-3-Clause | <https://github.com/pandas-dev/pandas> |
-| NumPy | BSD-3-Clause | <https://github.com/numpy/numpy> |
+| NumPy | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 (including bundled components) | <https://github.com/numpy/numpy> |
 | SciPy | BSD-3-Clause; bundled components have their own notices | <https://github.com/scipy/scipy> |
 | FastAPI | MIT | <https://github.com/fastapi/fastapi> |
 | Uvicorn | BSD-3-Clause | <https://github.com/encode/uvicorn> |
