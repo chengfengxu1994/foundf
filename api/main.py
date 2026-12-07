@@ -44,7 +44,7 @@ from api.dashboard_service import (
     build_customer_dashboard,
     legacy_untrusted_projection,
 )
-from api.auth import AuthManager
+from api.auth import AuthManager, client_rate_key
 from api.simulation_service import build_simulation_dashboard
 from api.backtest_service import build_backtest_compare
 from api.demo_service import DemoResultError, load_demo_result
@@ -244,7 +244,10 @@ def auth_status(request: Request):
 def auth_login(payload: LoginRequest, request: Request):
     if not AUTH.enabled:
         return {"authenticated": True, "mode": "AUTH_DISABLED"}
-    client_key = request.client.host if request.client else "unknown"
+    client_key = client_rate_key(
+        request.client.host if request.client else None,
+        request.headers.get("x-forwarded-for"),
+    )
     valid, reason = AUTH.authenticate(
         payload.username, payload.password, client_key=client_key
     )

@@ -20,6 +20,7 @@
 ## Maintain
 
 - [`RELEASING.md`](RELEASING.md): SemVer, release gates, tags, and post-release verification.
+- [`MAINTENANCE.md`](MAINTENANCE.md): daily, weekly, and monthly evidence-producing maintenance without automatic commits.
 - [`PUBLIC_SYNC.md`](PUBLIC_SYNC.md): positive-allowlist export from a private checkout without copying private history.
 - [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md): dependency, attribution, and data-source obligations.
 - [`../CITATION.cff`](../CITATION.cff): software citation metadata.

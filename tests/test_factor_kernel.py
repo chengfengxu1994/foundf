@@ -65,6 +65,38 @@ def test_kernel_rejects_invalid_prices(bad):
         kernel.score_symbol(closes, None, None, FactorConfig())
 
 
+def test_aligned_beta_uses_only_shared_dates_and_consecutive_returns():
+    asset = [("2024-01-01", 10.0), ("2024-01-02", 11.0),
+             ("2024-01-03", 12.1), ("2024-01-04", 13.31),
+             ("2024-01-05", 14.2)]
+    benchmark = [("2024-01-02", 20.0), ("2024-01-03", 22.0),
+                 ("2024-01-04", 23.1), ("2024-01-05", 24.5),
+                 ("2024-01-06", 26.4)]
+    shared_asset = np.array([11.0, 12.1, 13.31, 14.2])
+    shared_benchmark = np.array([20.0, 22.0, 23.1, 24.5])
+    asset_returns = np.diff(shared_asset) / shared_asset[:-1]
+    benchmark_returns = np.diff(shared_benchmark) / shared_benchmark[:-1]
+    expected = np.cov(asset_returns, benchmark_returns)[0, 1] / np.var(benchmark_returns)
+    assert kernel.aligned_beta_from_closes(asset, benchmark) == pytest.approx(expected)
+
+
+def test_aligned_beta_rejects_duplicate_or_invalid_prices():
+    with pytest.raises(ValueError, match="duplicate"):
+        kernel.aligned_beta_from_closes(
+            [("2024-01-01", 10.0), ("2024-01-01", 11.0)], []
+        )
+    with pytest.raises(ValueError, match="finite and positive"):
+        kernel.aligned_beta_from_closes(
+            [("2024-01-01", float("nan"))], []
+        )
+
+
+def test_aligned_beta_requires_shared_history_and_nonzero_variance():
+    assert kernel.aligned_beta_from_closes([], []) is None
+    closes = [(f"2024-01-0{index}", 10.0) for index in range(1, 5)]
+    assert kernel.aligned_beta_from_closes(closes, closes) is None
+
+
 class InvalidPriceProvider:
     def daily_bars(self, symbols):
         closes = np.full(130, 10.0)

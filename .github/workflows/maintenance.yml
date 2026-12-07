@@ -1,0 +1,64 @@
+name: Maintenance
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+    - cron: "37 5 * * 1"
+    - cron: "53 6 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  daily-regression:
+    if: github.event.schedule == '23 4 * * *' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q -m "not integration"
+      - run: python -m foundf_demo run
+      - run: python -m foundf_demo health
+
+  weekly-full-validation:
+    if: github.event.schedule == '37 5 * * 1' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q --cov=. --cov-report=term-missing --cov-report=xml
+      - run: pip-audit --vulnerability-service osv -r requirements.txt
+      - run: pip-audit --vulnerability-service osv -r deploy/dashboard/requirements.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-coverage
+          path: coverage.xml
+          if-no-files-found: error
+
+  monthly-maintainer-status:
+    if: github.event.schedule == '53 6 3 * *' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Summarize open work without creating commits
+        run: |
+          {
+            echo "# Monthly maintenance review"
+            echo
+            echo "## Milestones"
+            gh api repos/${{ github.repository }}/milestones --jq '.[] | "- " + .title + " — " + (.open_issues|tostring) + " open issues"'
+            echo
+            echo "## Open issues"
+            gh issue list --state open --limit 100
+          } >> "$GITHUB_STEP_SUMMARY"
