@@ -203,6 +203,7 @@ research_engine/factor_series.py
 research_engine/factor_stability.py
 risk_engine/__init__.py
 scripts/check_public_snapshot.py
+scripts/docker_diagnostics.py
 scripts/export_public_snapshot.py
 scripts/smoke_demo.py
 source_quality_engine/__init__.py
@@ -239,6 +240,7 @@ tests/strategy/test_rebalancing.py
 tests/test_api_demo.py
 tests/test_data_validation.py
 tests/test_demo_integration.py
+tests/test_docker_diagnostics.py
 tests/test_factor_kernel.py
 tests/test_portfolio_risk.py
 tests/test_public_snapshot_policy.py

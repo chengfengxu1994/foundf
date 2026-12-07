@@ -113,6 +113,9 @@ jobs:
             -v foundf-ci-demo:/app/data \
             foundf-public-demo:ci
           python scripts/smoke_demo.py
+      - name: Emit container diagnostics on failure
+        if: failure()
+        run: python scripts/docker_diagnostics.py --container foundf-ci-demo-api --volume foundf-ci-demo
       - name: Clean up isolated CI resources
         if: always()
         run: |
