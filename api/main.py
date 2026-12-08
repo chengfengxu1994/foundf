@@ -27,8 +27,10 @@ Run:
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import csv
 import os
+from contextlib import asynccontextmanager
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -62,7 +64,23 @@ REPORTS = ROOT / "reports/reconciliation"
 SIM_REVIEW_REPORTS = ROOT / "reports/sim_review"
 CONFIG = ROOT / "config"
 
-app = FastAPI(title="FoundF Portfolio API", version="0.2.0")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Start the optional market-watch collector, and stop it cleanly on exit."""
+    # Disabled by default; only an explicit MARKET_WATCH_ENABLED=true starts it.
+    if os.getenv("MARKET_WATCH_ENABLED", "false").lower() == "true":
+        engines["market_watch_task"] = asyncio.create_task(_market_watch_loop())
+    try:
+        yield
+    finally:
+        task = engines.pop("market_watch_task", None)
+        if task is not None:
+            task.cancel()
+            # Wait for the task to finish; cancellation is the expected outcome.
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
+
+app = FastAPI(title="FoundF Portfolio API", version="0.2.0", lifespan=lifespan)
 cors_origins = [
     item.strip()
     for item in os.getenv("FOUNDF_CORS_ORIGINS", "").split(",")
@@ -192,18 +210,6 @@ async def _market_watch_loop() -> None:
         # 连续失败指数退避，最长一小时，避免限流期间持续冲击上游。
         await asyncio.sleep(min(3600, interval * (2 ** failure_count)))
 
-
-@app.on_event("startup")
-async def start_market_watch_collector() -> None:
-    if os.getenv("MARKET_WATCH_ENABLED", "false").lower() == "true":
-        engines["market_watch_task"] = asyncio.create_task(_market_watch_loop())
-
-
-@app.on_event("shutdown")
-async def stop_market_watch_collector() -> None:
-    task = engines.pop("market_watch_task", None)
-    if task is not None:
-        task.cancel()
 
 # ── API Endpoints ────────────────────────────────────
 
