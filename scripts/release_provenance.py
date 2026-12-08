@@ -17,7 +17,7 @@ REPOSITORY = "https://github.com/chengfengxu1994/foundf"
 
 def _artifact(path: Path, root: Path) -> dict:
     return {
-        "path": str(path.resolve().relative_to(root.resolve())),
+        "path": path.resolve().relative_to(root.resolve()).as_posix(),
         "bytes": path.stat().st_size,
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
     }

@@ -1,6 +1,6 @@
 # Repository audit
 
-`repository_audit.json` is generated from every tracked and untracked, non-ignored public candidate file. The `audit/` output directory itself is excluded from subsequent input enumeration.
+`repository_audit.json` is generated from every tracked and untracked, non-ignored public candidate file. The `audit/` output directory itself is excluded from subsequent input enumeration. `repository.head_sha` is the checkout HEAD when the audit starts; it is not a claim that a later review commit has the same identity. Use the export/provenance hashes to bind the reviewed content.
 
 Regenerate:
 

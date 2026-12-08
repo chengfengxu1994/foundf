@@ -35,6 +35,7 @@ All notable public changes are documented here. The project intends to follow [S
 - Corrected NumPy-array type annotations and added focused mypy checks for the stable `foundf` package.
 - Rejected unexpected binary files instead of silently skipping them during public content scans.
 - Pinned full/runtime Docker image dependencies to the reviewed runtime lockfile.
+- Normalized release-evidence paths to POSIX separators so Windows and Linux produce the same artifact contract.
 
 ### Security
 
