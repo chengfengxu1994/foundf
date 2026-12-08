@@ -1,0 +1,35 @@
+name: Feature or research improvement
+description: Propose a scoped improvement to reliability, portfolio analysis, risk, or research evidence
+title: "[Enhancement] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and user value
+      description: What reproducible limitation does this address? Avoid proposing features only to increase a checklist count.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed contract and implementation
+      description: Name the authoritative module, inputs, outputs, failure modes, and compatibility impact.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance evidence
+      description: Define tests, synthetic/public inputs, out-of-sample evidence, and documentation updates.
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Boundaries
+      options:
+        - label: This proposal does not require real-account automation or private production data.
+          required: true
+        - label: I will preserve fail-closed behavior and disclose price-proxy or missing-data limitations.
+          required: true

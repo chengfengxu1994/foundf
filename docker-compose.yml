@@ -1,6 +1,6 @@
 x-runtime-common: &runtime-common
   profiles: ["automation"]
-  image: foundf-runtime:local
+  image: foundf-public-runtime:local
   build:
     context: .
     dockerfile: deploy/runtime/Dockerfile
@@ -51,6 +51,7 @@ x-runtime-common: &runtime-common
 
 services:
   api:
+    image: ${FOUNDF_API_IMAGE:-foundf-public-api:local}
     build:
       context: .
       dockerfile: deploy/dashboard/Dockerfile
@@ -65,7 +66,7 @@ services:
       - /tmp
     ports:
       # 只绑定回环地址；外部访问应通过使用者自己的 HTTPS 反向代理与认证。
-      - "127.0.0.1:8000:8000"
+      - "${FOUNDF_API_BIND:-127.0.0.1}:${FOUNDF_API_PORT:-8000}:8000"
     volumes:
       - ./reports/reconciliation:/app/reports/reconciliation:ro
       - ./reports/sim_review:/app/reports/sim_review:ro
@@ -92,6 +93,8 @@ services:
       - DASHBOARD_SESSION_SECONDS=${DASHBOARD_SESSION_SECONDS:-28800}
       - DASHBOARD_COOKIE_SECURE=${DASHBOARD_COOKIE_SECURE:-false}
       - FOUNDF_CORS_ORIGINS=${FOUNDF_CORS_ORIGINS:-}
+      - FOUNDF_TRUSTED_PROXY_HOSTS=${FOUNDF_TRUSTED_PROXY_HOSTS:-127.0.0.1,::1}
+      - FORWARDED_ALLOW_IPS=${FOUNDF_TRUSTED_PROXY_HOSTS:-127.0.0.1,::1}
       - EXTERNAL_INTELLIGENCE_ENABLED=${EXTERNAL_INTELLIGENCE_ENABLED:-false}
       - BLOOMBERG_ENABLED=${BLOOMBERG_ENABLED:-false}
       - BLOOMBERG_ENTITLEMENT_CONFIRMED=${BLOOMBERG_ENTITLEMENT_CONFIRMED:-false}
@@ -105,7 +108,7 @@ services:
       - GOOGLE_CSE_ID=${GOOGLE_CSE_ID:-}
       - GOOGLE_CSE_EXISTING_CUSTOMER=${GOOGLE_CSE_EXISTING_CUSTOMER:-false}
       - SEC_USER_AGENT=${SEC_USER_AGENT:-}
-      - MARKET_WATCH_ENABLED=${MARKET_WATCH_ENABLED:-true}
+      - MARKET_WATCH_ENABLED=${MARKET_WATCH_ENABLED:-false}
       - MARKET_WATCH_POLL_SECONDS=${MARKET_WATCH_POLL_SECONDS:-60}
       - MARKET_WATCH_MUTATIONS_ENABLED=${MARKET_WATCH_MUTATIONS_ENABLED:-false}
     healthcheck:

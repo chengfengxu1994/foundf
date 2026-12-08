@@ -128,7 +128,12 @@ class FactorEngine:
             bars = self.dp.daily_bars([symbol])
             if len(bars) < self.config.min_history:
                 continue
-            closes = np.array([b["close"] for b in bars], dtype=float)
+            try:
+                closes = np.array([b["close"] for b in bars], dtype=float)
+            except (KeyError, TypeError, ValueError):
+                continue
+            if not np.all(np.isfinite(closes)) or np.any(closes <= 0):
+                continue
             volumes = np.array([b.get("volume", 0) or 0 for b in bars], dtype=float)
             amounts = np.array([b.get("amount", 0) or 0 for b in bars], dtype=float)
 

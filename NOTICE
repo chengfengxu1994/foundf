@@ -1,0 +1,20 @@
+FoundF
+Copyright 2026 chengfengxu1994
+
+This software is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license terms.
+
+The FoundF public snapshot does not intentionally vendor third-party source
+code or third-party market datasets. Python dependencies are installed from
+their respective upstream distributions and retain their own licenses and
+notice files. Direct and notable transitive dependency terms are reviewed in
+THIRD_PARTY_NOTICES.md.
+
+CODE_OF_CONDUCT.md adapts Contributor Covenant version 2.1, made available
+under Creative Commons Attribution 4.0 International (CC BY 4.0). Attribution
+and source links are preserved in that file.
+
+Provider names, trademarks, service names, datasets, and market data remain
+the property of their respective owners. The Apache-2.0 license applies to
+the FoundF source code and documentation, not to third-party services,
+provider data, brokerage records, or account information.

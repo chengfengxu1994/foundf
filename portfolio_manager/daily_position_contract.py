@@ -2,13 +2,20 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 import math
-from typing import Any, Mapping
+from typing import Any, Iterable, Mapping
+from zoneinfo import ZoneInfo
 
 
 SUPPORTED_CURRENCIES = {"CNY", "HKD", "USD"}
 READY_STATUS = "READY"
+SHANGHAI = ZoneInfo("Asia/Shanghai")
+# 单一实时窗口：daily / review / dashboard / health 共用，不再各自定义 3/7 天。
+LIVE_SNAPSHOT_MAX_AGE_DAYS = 3
+COMPLETE_ACCOUNT_SCOPE = "ALL_APPROVED_ACCOUNTS"
+# 采集端时钟允许的前置量；超过即视为未来时间戳。
+CAPTURE_CLOCK_SKEW = timedelta(minutes=5)
 
 
 def _number(value: Any) -> float | None:
@@ -28,8 +35,16 @@ def _close(left: float, right: float, absolute: float = 1.0) -> bool:
 def validate_daily_position_update(
     payload: Mapping[str, Any],
     reconciliation_tolerance_cny: float = 10.0,
+    *,
+    today: date | None = None,
+    max_age_days: int | None = None,
 ) -> dict[str, Any]:
-    """Validate totals, dates, currencies and FX conversion without guessing."""
+    """Validate totals, dates, currencies and FX conversion without guessing.
+
+    ``max_age_days`` adds a quality flag for stale snapshots.  It is opt-in so
+    historical contract fixtures stay deterministic; callers that feed live
+    valuation (daily pipeline, dashboard) pass it explicitly.
+    """
 
     errors: list[str] = []
     warnings: list[str] = []
@@ -42,6 +57,20 @@ def validate_daily_position_update(
         errors.append("AS_OF_INVALID")
     if payload.get("base_currency") != "CNY":
         errors.append("BASE_CURRENCY_MUST_BE_CNY")
+
+    reference_date = today or date.today()
+    as_of_age_days = (
+        (reference_date - as_of).days if as_of is not None else None
+    )
+    stale = bool(
+        as_of_age_days is not None
+        and max_age_days is not None
+        and as_of_age_days > max_age_days
+    )
+    if stale:
+        warnings.append(
+            f"STALE_SNAPSHOT:as_of={as_of.isoformat()},age_days={as_of_age_days}"
+        )
 
     positions = payload.get("positions")
     cash_balances = payload.get("cash_balances")
@@ -155,7 +184,18 @@ def validate_daily_position_update(
         errors.append("POSITIONS_TOTAL_MISMATCH")
     if stated_cash is None or not _close(stated_cash, cash_sum):
         errors.append("CASH_TOTAL_MISMATCH")
-    calculated_total = position_sum + cash_sum
+    # 「在途资金」（逆回购质押本金、当日买入待交收）是账户真实资产但既不是
+    # 可用现金也不是持仓市值。券商自报总资产包含它，因此自算总额必须把它
+    # 显式相加，否则 2026-11-18 起 146,000 元在途会让本函数恒定报
+    # TOTAL_ASSET_MISMATCH（daily 的 portfolio 步骤连续 BLOCKED_DATA）。
+    # 缺省 0 保持历史合同样本的语义不变；给了就必须是非负数。
+    in_flight = _number(totals.get("in_flight_cny"))
+    if in_flight is None:
+        in_flight = 0.0
+    if in_flight < 0:
+        errors.append("IN_FLIGHT_NEGATIVE")
+        in_flight = 0.0
+    calculated_total = position_sum + cash_sum + in_flight
     if stated_total is None or not _close(stated_total, calculated_total):
         errors.append("TOTAL_ASSET_MISMATCH")
 
@@ -169,10 +209,29 @@ def validate_daily_position_update(
             difference, calculated_difference, absolute=0.01
         ):
             errors.append("RECONCILIATION_DIFFERENCE_MISMATCH")
-        if abs(calculated_difference) > reconciliation_tolerance_cny:
+        # 容差必须随持仓的「价格最小变动」规模放大，而不是固定 10 元：
+        # 东方财富持仓行的人民币折算价只显示 3 位小数，159800 股的 ETF
+        # 每 0.001 元就是 159.8 元。2026-11-03 实测盘中差额 −131~+54 元、
+        # 方向不定，而昨 20:16 盘后抓取差额仅 −0.01 元——差异来自持仓行与
+        # 账户头部两个区域的刷新时刻/精度不同步，不是账实不符。
+        # 这里按「最敏感持仓的一个价格最小变动」推导可解释上限，
+        # 仍然 fail-closed：超出该上限即判勾稽失败。
+        price_quantum_cny = 0.0
+        for row in positions:
+            try:
+                shares = float(row.get("shares") or 0)
+            except (TypeError, ValueError):
+                continue
+            if shares > 0:
+                price_quantum_cny = max(price_quantum_cny, shares * 0.001)
+        effective_tolerance = max(
+            reconciliation_tolerance_cny, price_quantum_cny * 1.5
+        )
+        if abs(calculated_difference) > effective_tolerance:
             errors.append("BROKER_RECONCILIATION_FAILED")
 
-    coverage = priced_count / len(positions) if positions else 0.0
+    # A valid all-cash account has no positions requiring a price.
+    coverage = priced_count / len(positions) if positions else 1.0
     if coverage < 1:
         errors.append("VALUATION_COVERAGE_INCOMPLETE")
     if payload.get("status") == READY_STATUS and errors:
@@ -185,10 +244,98 @@ def validate_daily_position_update(
         "errors": list(dict.fromkeys(errors)),
         "warnings": warnings,
         "as_of": as_of.isoformat() if as_of else None,
+        "as_of_age_days": as_of_age_days,
+        "max_age_days": max_age_days,
+        "stale": stale,
         "positions_count": len(positions),
         "priced_positions_count": priced_count,
         "valuation_coverage": round(coverage, 6),
         "calculated_positions_market_value_cny": round(position_sum, 2),
         "calculated_cash_cny": round(cash_sum, 2),
+        "calculated_in_flight_cny": round(in_flight, 2),
         "calculated_total_asset_cny": round(calculated_total, 2),
+    }
+
+
+def evaluate_live_position_snapshot(
+    payload: Mapping[str, Any],
+    *,
+    now: datetime | None = None,
+    max_age_days: int = LIVE_SNAPSHOT_MAX_AGE_DAYS,
+    require_complete_account_scope: bool = True,
+    require_capture_time: bool = True,
+    complete_scopes: Iterable[str] | None = None,
+) -> dict[str, Any]:
+    """Fail-closed gate for a snapshot that claims to describe *today's* assets.
+
+    ``validate_daily_position_update`` deliberately keeps ``stale`` out of
+    ``valid`` so historical fixtures stay structural.  That means a caller can
+    accept a 37-day-old payload as "valid".  Every live consumer (daily run,
+    dashboard, health, review) must go through this gate instead, so that a
+    stale, future-dated, unapproved or partially covered snapshot can never be
+    promoted to ``VALIDATED_DAILY_UPDATE``.
+
+    ``complete_scopes`` 是「按当前账户策略算作范围内完整」的 scope 标签集合
+    （见 ``account_scope_policy.AccountScopePolicy.complete_scopes``）。默认
+    ``None`` 保持遗留双账户语义（只认 ``ALL_APPROVED_ACCOUNTS``），因此任何
+    放宽口径的调用都必须显式传入策略，不会静默发生。集合里的标签仍要求
+    ``complete_account_coverage is True``，即“声明范围内完整”仍需证据。
+
+    The returned mapping is the structural contract result plus the extra
+    fail-closed errors; ``valid`` is False whenever any of them applies.
+    """
+
+
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        raise ValueError("now must be timezone-aware")
+
+    result = validate_daily_position_update(
+        payload,
+        today=current.astimezone(SHANGHAI).date(),
+        max_age_days=max_age_days,
+    )
+    errors = list(result["errors"])
+
+    if result["stale"]:
+        errors.append("SNAPSHOT_STALE")
+    age_days = result["as_of_age_days"]
+    if age_days is not None and age_days < 0:
+        errors.append("SNAPSHOT_AS_OF_IN_FUTURE")
+
+    if require_capture_time:
+        raw_capture = payload.get("generated_at")
+        captured: datetime | None = None
+        try:
+            captured = datetime.fromisoformat(str(raw_capture).replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            captured = None
+        if captured is None or captured.tzinfo is None:
+            errors.append("SNAPSHOT_CAPTURE_TIME_INVALID")
+        elif captured.astimezone(timezone.utc) > current.astimezone(timezone.utc) + CAPTURE_CLOCK_SKEW:
+            errors.append("SNAPSHOT_CAPTURE_TIME_IN_FUTURE")
+
+    scope = payload.get("account_scope")
+    coverage = payload.get("complete_account_coverage")
+    accepted_scopes = (
+        frozenset({COMPLETE_ACCOUNT_SCOPE})
+        if complete_scopes is None
+        else frozenset(str(item) for item in complete_scopes)
+    )
+    if require_complete_account_scope:
+        if scope is not None and scope not in accepted_scopes:
+            errors.append("ACCOUNT_SCOPE_INCOMPLETE")
+        if scope not in accepted_scopes or coverage is not True:
+            # 缺少来源声明与声明为单账户同等对待：没有证据就不代表该范围完整。
+            errors.append("ACCOUNT_SCOPE_UNVERIFIED")
+
+    return {
+        **result,
+        "valid": not errors and bool(result["valid"]),
+        "errors": list(dict.fromkeys(errors)),
+        "account_scope": scope,
+        "complete_account_coverage": coverage is True,
+        "complete_scopes": sorted(accepted_scopes),
+        "evaluated_at": current.astimezone(timezone.utc).isoformat(),
+        "max_age_days": max_age_days,
     }

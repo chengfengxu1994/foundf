@@ -329,7 +329,9 @@ def inspect_data_assets(
         (
             path
             for path in backup_root.iterdir()
-            if path.is_dir() and not path.name.startswith(".")
+            if path.is_dir()
+            and not path.name.startswith(".")
+            and (path / "manifest.json").is_file()
         ),
         reverse=True,
     ) if backup_root.exists() else []

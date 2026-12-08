@@ -7,6 +7,7 @@ import binascii
 import getpass
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
 import secrets
@@ -17,6 +18,7 @@ from typing import Any
 
 
 PBKDF2_ITERATIONS = 310_000
+MAX_SESSION_TOKEN_LENGTH = 4096
 
 
 def _b64encode(value: bytes) -> str:
@@ -47,12 +49,54 @@ def verify_password(password: str, encoded: str) -> bool:
         iterations = int(raw_iterations)
         salt = _b64decode(raw_salt)
         expected = _b64decode(raw_digest)
-    except (TypeError, ValueError, binascii.Error):
+    except (TypeError, ValueError, UnicodeError, OverflowError, binascii.Error):
         return False
-    actual = hashlib.pbkdf2_hmac(
-        "sha256", password.encode("utf-8"), salt, iterations
-    )
+    if not 1 <= iterations <= 1_000_000:
+        return False
+    try:
+        actual = hashlib.pbkdf2_hmac(
+            "sha256", password.encode("utf-8"), salt, iterations
+        )
+    except (TypeError, ValueError, UnicodeError, OverflowError):
+        return False
     return hmac.compare_digest(actual, expected)
+
+
+def client_rate_key(
+    client_host: str | None,
+    x_forwarded_for: str | None,
+    *,
+    trusted_proxy_hosts: str = "127.0.0.1,::1",
+) -> str:
+    """Return a rate-limit key without trusting forwarded headers from arbitrary peers."""
+
+    fallback = (client_host or "unknown").strip() or "unknown"
+    try:
+        peer = ipaddress.ip_address(fallback)
+    except ValueError:
+        return fallback
+    try:
+        trusted_networks = [
+            ipaddress.ip_network(item.strip(), strict=False)
+            for item in trusted_proxy_hosts.split(",") if item.strip()
+        ]
+    except ValueError as exc:
+        raise ValueError("trusted proxy hosts must be explicit IP addresses or CIDR networks") from exc
+    if not trusted_networks or not any(peer in network for network in trusted_networks):
+        return fallback
+    if not isinstance(x_forwarded_for, str):
+        return fallback
+    entries = [entry.strip() for entry in x_forwarded_for.split(",")]
+    if not entries or len(entries) > 8:
+        return fallback
+    candidate = entries[-1]
+    if not candidate or len(candidate) > 45:
+        return fallback
+    try:
+        ipaddress.ip_address(candidate)
+    except ValueError:
+        return fallback
+    return candidate
 
 
 @dataclass
@@ -119,15 +163,26 @@ class AuthManager:
         return f"{payload}.{self._signature(payload)}"
 
     def verify_session(self, token: str, now: int | None = None) -> dict[str, Any] | None:
-        if not token or "." not in token:
+        if (
+            not isinstance(token, str)
+            or not token
+            or len(token) > MAX_SESSION_TOKEN_LENGTH
+            or token.count(".") != 1
+            or not token.isascii()
+        ):
             return None
-        payload, signature = token.rsplit(".", 1)
+        payload, signature = token.split(".", 1)
+        if not payload or not signature:
+            return None
         if not hmac.compare_digest(signature, self._signature(payload)):
             return None
         try:
             claims = json.loads(_b64decode(payload))
+            if not isinstance(claims, dict):
+                return None
             expires_at = int(claims.get("exp", 0))
-        except (TypeError, ValueError, json.JSONDecodeError, binascii.Error):
+        except (TypeError, ValueError, UnicodeError, OverflowError,
+                json.JSONDecodeError, binascii.Error):
             return None
         now = int(time.time()) if now is None else int(now)
         if claims.get("sub") != self.username or expires_at <= now:
@@ -147,7 +202,12 @@ class AuthManager:
         failures = self._recent_failures(client_key, now)
         if len(failures) >= self.max_failures:
             return False, "RATE_LIMITED"
-        username_valid = hmac.compare_digest(username, self.username)
+        try:
+            username_valid = hmac.compare_digest(
+                username.encode("utf-8"), self.username.encode("utf-8")
+            )
+        except (AttributeError, UnicodeError):
+            username_valid = False
         password_valid = verify_password(password, self.password_hash)
         valid = username_valid and password_valid
         if not valid:

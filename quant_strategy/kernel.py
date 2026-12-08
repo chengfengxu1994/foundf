@@ -32,7 +32,8 @@ Parity 锁定：
 
 from __future__ import annotations
 
-from typing import Any
+from datetime import date
+from typing import Any, Sequence
 
 import numpy as np
 
@@ -45,6 +46,48 @@ QUALITY_GROWTH_PROXY = True
 # ═══════════════════════════════════════════════════════
 # 单标的打分（等价 FactorEngine.compute_all 的循环体）
 # ═══════════════════════════════════════════════════════
+
+
+def aligned_beta_from_closes(
+    asset_closes: Sequence[tuple[str, float]],
+    benchmark_closes: Sequence[tuple[str, float]],
+) -> float | None:
+    """Calculate beta from consecutive returns on shared ISO dates only.
+
+    This is a successor helper for the legacy unaligned beta path. It is not
+    called by ``score_symbol`` and therefore does not change existing strategy
+    output. Insufficient shared history or zero benchmark variance returns None.
+    """
+    def normalize(rows: Sequence[tuple[str, float]]) -> dict[str, float]:
+        values: dict[str, float] = {}
+        for raw_day, raw_price in rows:
+            day = str(raw_day)
+            try:
+                date.fromisoformat(day)
+                price = float(raw_price)
+            except (TypeError, ValueError) as exc:
+                raise ValueError("invalid close date or price") from exc
+            if day in values:
+                raise ValueError(f"duplicate close date: {day}")
+            if not np.isfinite(price) or price <= 0:
+                raise ValueError("closes must be finite and positive")
+            values[day] = price
+        return values
+
+    asset = normalize(asset_closes)
+    benchmark = normalize(benchmark_closes)
+    shared_days = sorted(set(asset) & set(benchmark))
+    if len(shared_days) < 4:
+        return None
+    asset_values = np.asarray([asset[day] for day in shared_days], dtype=float)
+    benchmark_values = np.asarray([benchmark[day] for day in shared_days], dtype=float)
+    asset_returns = np.diff(asset_values) / asset_values[:-1]
+    benchmark_returns = np.diff(benchmark_values) / benchmark_values[:-1]
+    benchmark_variance = float(np.var(benchmark_returns))
+    if benchmark_variance <= 1e-12:
+        return None
+    return float(np.cov(asset_returns, benchmark_returns, ddof=0)[0, 1] / benchmark_variance)
+
 
 def score_symbol(
     closes: np.ndarray,
@@ -67,6 +110,14 @@ def score_symbol(
         （value/quality/growth/momentum/risk/volatility/downside_vol/last_price），
         value_source ∈ {"real", "proxy"}。
     """
+    closes = np.asarray(closes, dtype=float)
+    if (
+        closes.ndim != 1
+        or closes.size == 0
+        or not np.all(np.isfinite(closes))
+        or np.any(closes <= 0)
+    ):
+        raise ValueError("closes must be a non-empty 1D series of finite and positive prices")
     value, value_src = _value_score(closes, valuation)
     factors = {
         "value": value,

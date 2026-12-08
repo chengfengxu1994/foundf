@@ -1,20 +1,21 @@
-# FoundF agent guide
+# FoundF AI coding agent guide
 
-本文件供 Kimi、Codex 和其他代码代理在脱敏仓库中接手开发。它只描述公开框架，不代表任何真实账户或生产环境授权。
+This file applies to Kimi, Codex, and other coding agents working in the **public sanitized repository**. It grants no access to a real account, device, private checkout, or production environment.
 
-## 开始前
+## Required context
 
-依次阅读：
+Read in order:
 
 1. `README.md`
 2. `PUBLIC_RELEASE.md`
 3. `docs/PROJECT_VISION.md`
 4. `docs/DEVELOPMENT.md`
-5. 涉及数据源时阅读 `docs/DATA_SOURCE_SETUP.md`
+5. `docs/DATA_SOURCE_SETUP.md` when changing a provider
+6. `docs/PUBLIC_SYNC.md` when moving code from a private checkout
 
-先执行 `git status --short`，保留已有修改，不使用破坏性 Git 命令。
+Run `git status --short` first. Preserve existing user changes; never reset, overwrite, force-push, or rewrite history.
 
-## 架构入口
+## Architecture routing
 
 ```text
 foundf_db
@@ -24,56 +25,57 @@ foundf_db
   -> portfolio_ai / strategy_manager
 ```
 
-- 数据合同、Schema、迁移：`foundf_db/`
-- 数据源与调度：`data_provider/`
-- 因子研究与候选：`factor_engine/`、`research_engine/`、`quant_strategy/`
-- 组合、估值与风控：`portfolio_manager/`、`risk_engine/`
-- 策略治理和 Walk-Forward：`strategy_manager/`、`backtest_engine/v2/`
-- 只读 API/Dashboard：`api/`
-- 模拟手机操作：`deploy/phone/`
+- Warehouse, schema, migrations: `foundf_db/`
+- Providers and scheduling: `data_provider/`
+- Factor research and candidates: `factor_engine/`, `research_engine/`, `quant_strategy/`
+- Portfolio, valuation, risk: `portfolio_manager/`, `risk_engine/`
+- Walk-forward evidence and governance: `backtest_engine/v2/`, `strategy_manager/`
+- Read-only API/Dashboard: `api/`
+- Offline synthetic demo: `foundf_demo/`
+- Simulation-only phone adapters: `deploy/phone/`
 
-## 强制边界
+## Non-negotiable boundaries
 
-- 不提交 `.env`、Token、API Key、密码、Cookie、设备序列号或本机地址。
-- 不提交 `data/`、`reports/`、截图、UI XML、日志、持仓、成交或券商导出。
-- 需要 Token 的数据源由使用者从官方渠道自行申请，并仅写入本地环境；不要编造或共享 Token。
-- 不添加真实券商登录、账户抓取或实盘下单功能。本仓库的手机执行范围仅限明确标识的模拟环境。
-- 缺失、陈旧、混币种或无法对账的数据必须 fail-closed，不得补零或猜值。
-- 新因子必须有定义、数据来源、样本外证据和稳定性验证，不能只优化历史最高收益。
+- Never commit `.env`, tokens, API keys, passwords, cookies, device serials, private network addresses, or local absolute paths.
+- Never commit runtime `data/`, `reports/`, databases, logs, holdings, transactions, broker exports, UI dumps, or private screenshots.
+- Do not add real broker login, real-account capture, or live-order automation.
+- External collection, automation, and mutation controls remain disabled by default.
+- Missing, stale, non-finite, mixed-currency, ambiguous, or unreconciled inputs fail closed. Do not fill missing values with zero or guesses.
+- Demo artifacts belong under `data/demo`; never use `data/finance.duckdb` for tests or demos.
+- The sole screenshot exception is a reviewed synthetic demo image under `docs/assets/` explicitly requested for public documentation.
+- Do not invent contributors, issues, tests, CI results, performance, adoption, or investment returns.
 
-## 修改流程
+## Making a change
 
-1. 明确修改提升了数据可靠性、组合分析、风险控制或长期策略稳定性中的哪一项。
-2. 找到单一权威模块，避免在多个回测/策略实现中重复添加逻辑。
-3. 保持输入时点安全、错误降级和审计字段。
-4. 更新相邻文档和示例配置；示例值只能是空值或明显占位符。
-5. 运行与改动相称的验证，并在交付中报告真实结果。
+1. State how the change improves data reliability, portfolio analysis, risk control, or long-term research stability.
+2. Locate the authoritative module; avoid duplicating strategy/backtest semantics.
+3. Preserve input timestamps, source provenance, decision time, execution time, costs, benchmark identity, and failure codes.
+4. Add or update real tests. Do not mock the core calculation, delete a failing regression test, or weaken an assertion merely to pass.
+5. Keep normal-input numeric behavior stable unless a versioned contract change is explicitly reviewed.
+6. Update adjacent documentation and comments that describe old behavior.
+7. Use placeholders in examples; credentials come from the operator’s own official provider account.
 
-## 最低验证
+## Demo and verification
 
 ```bash
-python3 - <<'PY'
-import ast
-from pathlib import Path
-for path in Path('.').rglob('*.py'):
-    ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
-print('Python syntax OK')
-PY
-
-find . -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+python -m pip install -r requirements-dev.txt
+python -m foundf_demo run
+python -m foundf_demo health
+ruff check .
+python -m pytest -q -m "not integration"
+python -m pytest -q -m integration
+python scripts/check_public_snapshot.py
+python -m pip check
+pip-audit --vulnerability-service osv -r requirements.txt
 docker compose config --quiet
+docker compose -f docker-compose.yml -f compose.demo.yaml config --quiet
 git diff --check
 ```
 
-若新增测试，再运行对应的 `pytest`；涉及 Schema、调度、回测或风控时应补充针对性测试。
+For API changes, start Uvicorn and run `scripts/smoke_demo.py` through real HTTP. For Docker changes, build the affected image and run the container demo, not only `compose config`.
 
-## 与 ctlphone 联调
+Report exact executed commands, pass/fail counts, warnings, unverified platforms, and remaining risks. A syntax/import check is not a substitute for the user scenario.
 
-FoundF 通过 `deploy/phone/phone_client.py` 使用 ctlphone。设置：
+## Optional simulation tooling
 
-```bash
-export PHONE_CTL_HOME=/path/to/ctlphone
-export FOUNDF_ADB_SERIAL=your-adb-device-serial
-```
-
-不得把路径或序列号写回仓库。任何真机操作前都要确认设备属于操作者且已明确授权。
+`deploy/phone/phone_client.py` expects an operator-provided ctlphone checkout through `PHONE_CTL_HOME` and an explicitly selected simulated device. Never write real paths or serials back to Git. Do not access any device unless its owner has authorized the exact operation. FoundF public work normally needs no phone operation at all.

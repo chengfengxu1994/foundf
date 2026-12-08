@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import fcntl
 import json
 import os
 import time
@@ -34,6 +33,45 @@ def _atomic_json(path: Path, payload: dict[str, Any]) -> None:
     os.replace(temporary, path)
 
 
+def _try_lock(handle: Any, *, windows: bool | None = None) -> bool:
+    if windows is None:
+        windows = os.name == "nt"
+    if windows:
+        import msvcrt
+
+        handle.seek(0, os.SEEK_END)
+        if handle.tell() == 0:
+            handle.write("0")
+            handle.flush()
+        handle.seek(0)
+        try:
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            return False
+        return True
+    import fcntl
+
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return False
+    return True
+
+
+def _unlock(handle: Any, *, windows: bool | None = None) -> None:
+    handle.seek(0)
+    if windows is None:
+        windows = os.name == "nt"
+    if windows:
+        import msvcrt
+
+        msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+        return
+    import fcntl
+
+    fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
 @contextmanager
 def runtime_write_lock(
     data_root: str | Path | None = None,
@@ -48,15 +86,13 @@ def runtime_write_lock(
     lock_path = root / "runtime" / "foundf-runtime.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     with lock_path.open("a+", encoding="utf-8") as handle:
-        try:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+        if not _try_lock(handle):
             yield False
             return
         try:
             yield True
         finally:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+            _unlock(handle)
 
 
 # Backward-compatible private name for existing imports.
@@ -76,10 +112,15 @@ def _summarize_collection(result: dict[str, Any]) -> dict[str, Any]:
             or item.get("failed_symbols")
             or item.get("basic_failures")
             or item.get("index_error")
+            or item.get("skipped")
+            or item.get("empty_results")
+            or item.get("validation_failures")
         ):
             failed.append(name)
             reasons: dict[str, int] = {}
             samples: list[str] = []
+            if item.get("skipped"):
+                reasons[f"SKIPPED_{item['skipped']}"] = 1
             for failure in (
                 list(item.get("failed_symbols", []))
                 + list(item.get("basic_failures", []))
@@ -91,6 +132,19 @@ def _summarize_collection(result: dict[str, Any]) -> dict[str, Any]:
                 symbol = str(failure.get("symbol") or "")
                 if symbol and len(samples) < 5:
                     samples.append(symbol)
+            for values, reason in (
+                (item.get("empty_results", []), "PROVIDER_EMPTY"),
+                (item.get("validation_failures", []), "VALIDATION_ERROR"),
+            ):
+                for failure in values:
+                    reasons[reason] = reasons.get(reason, 0) + 1
+                    symbol = (
+                        str(failure.get("symbol") or "")
+                        if isinstance(failure, dict)
+                        else str(failure)
+                    )
+                    if symbol and len(samples) < 5:
+                        samples.append(symbol)
             if item.get("error"):
                 reasons[str(item["error"])] = reasons.get(
                     str(item["error"]), 0
@@ -197,6 +251,18 @@ def execute_task(task: str, *, data_root: Path) -> dict[str, Any]:
     raise ValueError(f"unsupported task: {task}")
 
 
+def _write_terminal_state(path: Path, state: dict[str, Any]) -> dict[str, Any]:
+    if state.get("status") == "LOCK_BUSY" and path.exists():
+        try:
+            current = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            current = {}
+        if current.get("status") == "RUNNING":
+            return state
+    _atomic_json(path, state)
+    return state
+
+
 def run_once(task: str, *, data_root: str | Path | None = None) -> dict[str, Any]:
     root = resolve_data_root(data_root)
     state_path = root / "runtime" / f"{task}.json"
@@ -209,8 +275,7 @@ def run_once(task: str, *, data_root: str | Path | None = None) -> dict[str, Any
                 "status": "LOCK_BUSY",
                 "heartbeat_at": started.isoformat(),
             }
-            _atomic_json(state_path, state)
-            return state
+            return _write_terminal_state(state_path, state)
         try:
             result = execute_task(task, data_root=root)
             status = result.get("status", "COMPLETED")
@@ -346,7 +411,7 @@ def run_loop(
                         ),
                     }
                 )
-                _atomic_json(state_path, state)
+                _write_terminal_state(state_path, state)
             elif state["status"] != "LOCK_BUSY":
                 last_run_date = now.date().isoformat()
                 retry_attempts = 0

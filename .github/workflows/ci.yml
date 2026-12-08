@@ -1,0 +1,188 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: mypy foundf
+      - run: python scripts/audit_repository.py --root . --fail-on-cycles
+      - run: python scripts/check_public_snapshot.py
+      - run: python -m pip check
+      - run: docker compose config --quiet
+      - run: docker compose -f docker-compose.yml -f compose.demo.yaml config --quiet
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.12"
+            coverage: true
+          - os: windows-latest
+            python: "3.12"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest -q -m "not integration"
+      - name: Integration tests
+        run: python -m pytest -q -m integration
+      - name: Repository-wide coverage (reported without a cosmetic threshold)
+        if: matrix.coverage
+        run: >-
+          python -m pytest -q
+          --cov=. --cov-report=term-missing --cov-report=xml --cov-report=json
+      - uses: actions/upload-artifact@v4
+        if: matrix.coverage
+        with:
+          name: repository-coverage
+          path: |
+            coverage.xml
+            coverage.json
+          if-no-files-found: error
+
+  demo-smoke:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      MARKET_WATCH_ENABLED: "false"
+      FOUNDF_AUTOMATION_ENABLED: "false"
+      FOUNDF_DATA_ROOT: data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m foundf_demo run
+      - run: python -m foundf_demo health
+      - name: Exercise real HTTP endpoints
+        run: |
+          python -m uvicorn api.main:app --host 127.0.0.1 --port 18000 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          python scripts/smoke_demo.py
+
+  benchmark-smoke:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install --constraint benchmarks/constraints.txt -e '.[dev,benchmark]'
+      - run: python -m pip check
+      - run: python -m pytest -q tests/test_benchmark_adapter.py tests/test_research_protocol.py tests/test_metrics_reference.py
+      - run: python -m benchmarks.run_benchmark --sizes smoke --output audit/benchmark_smoke.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-smoke
+          path: audit/benchmark_smoke.json
+          if-no-files-found: error
+
+  release-evidence:
+    needs: [test, benchmark-smoke]
+    runs-on: ubuntu-latest
+    env:
+      FOUNDF_CI_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify clean source before generating evidence
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            exit 1
+          fi
+          echo "FOUNDF_SOURCE_WORKTREE_CLEAN=true" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: repository-coverage
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-smoke
+          path: audit
+      - run: python -m build --wheel --sdist
+      - run: python scripts/generate_sbom.py --output audit/sbom.cyclonedx.json
+      - run: python scripts/audit_repository.py --root . --coverage coverage.json --output audit/repository_audit.json
+      - run: python scripts/verify_public_export.py --root . --output audit/public_export_verification.json
+      - run: python scripts/release_provenance.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-evidence
+          path: |
+            dist/
+            audit/sbom.cyclonedx.json
+            audit/repository_audit.json
+            audit/release_provenance.json
+            audit/public_export_verification.json
+          if-no-files-found: error
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build all published image entry points
+        run: |
+          docker build -f Dockerfile -t foundf-public-full:ci .
+          docker build -f deploy/runtime/Dockerfile -t foundf-public-runtime:ci .
+          docker build -f deploy/dashboard/Dockerfile -t foundf-public-demo:ci .
+          docker run --rm foundf-public-demo:ci python -c "import api.main"
+      - name: Initialize synthetic data and run the dashboard container
+        run: |
+          docker volume create foundf-ci-demo
+          docker run --rm -v foundf-ci-demo:/app/data foundf-public-demo:ci \
+            python -m foundf_demo run --root /app/data/demo
+          docker run -d --name foundf-ci-demo-api \
+            -p 127.0.0.1:18000:8000 \
+            -e FOUNDF_DATA_ROOT=/app/data \
+            -e MARKET_WATCH_ENABLED=false \
+            -e FOUNDF_AUTOMATION_ENABLED=false \
+            -v foundf-ci-demo:/app/data \
+            foundf-public-demo:ci
+          python scripts/smoke_demo.py
+      - name: Emit container diagnostics on failure
+        if: failure()
+        run: python scripts/docker_diagnostics.py --container foundf-ci-demo-api --volume foundf-ci-demo
+      - name: Clean up isolated CI resources
+        if: always()
+        run: |
+          docker rm -f foundf-ci-demo-api 2>/dev/null || true
+          docker volume rm foundf-ci-demo 2>/dev/null || true

@@ -1,6 +1,6 @@
 __pycache__/
 *.py[cod]
-.venv/
+.venv*/
 venv/
 .env
 .env.*
@@ -14,7 +14,16 @@ config/proxy_guard.json
 config/investing_authorized.json
 config/*local*.json
 .pytest_cache/
+.hypothesis/
+dist/
+build/
+*.egg-info/
 .coverage
+coverage.xml
+coverage.json
+htmlcov/
+audit/release_provenance.json
+audit/public_export_verification.json
 .mypy_cache/
 *.log
 

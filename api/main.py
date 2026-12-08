@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query, Request
+from foundf import __version__
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
@@ -44,9 +45,10 @@ from api.dashboard_service import (
     build_customer_dashboard,
     legacy_untrusted_projection,
 )
-from api.auth import AuthManager
+from api.auth import AuthManager, client_rate_key
 from api.simulation_service import build_simulation_dashboard
 from api.backtest_service import build_backtest_compare
+from api.demo_service import DemoResultError, load_demo_result
 from data_provider.external_intelligence import external_source_status
 from foundf_db.event_store import InvestmentEventStore
 from foundf_db.research_report_store import ResearchReportStore
@@ -61,8 +63,9 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports/reconciliation"
 SIM_REVIEW_REPORTS = ROOT / "reports/sim_review"
 CONFIG = ROOT / "config"
+TRUSTED_PROXY_HOSTS = os.getenv("FOUNDF_TRUSTED_PROXY_HOSTS", "127.0.0.1,::1")
 
-app = FastAPI(title="FoundF Portfolio API", version="0.2.0")
+app = FastAPI(title="FoundF Portfolio API", version=__version__)
 cors_origins = [
     item.strip()
     for item in os.getenv("FOUNDF_CORS_ORIGINS", "").split(",")
@@ -209,7 +212,25 @@ async def stop_market_watch_collector() -> None:
 
 @app.get("/api/status")
 def status():
-    return {"status": "ok", "version": "0.2.0", "date": date.today().isoformat()}
+    return {"status": "ok", "version": __version__, "date": date.today().isoformat()}
+
+
+@app.get("/api/demo")
+def synthetic_demo_result():
+    """Return only the reviewed synthetic demo projection, never account data."""
+    try:
+        return load_demo_result(Path(os.getenv("FOUNDF_DATA_ROOT", ROOT / "data")))
+    except DemoResultError as exc:
+        status_code = 404 if exc.code == "DEMO_NOT_INITIALIZED" else 409
+        return JSONResponse(
+            status_code=status_code,
+            content={
+                "status": exc.code,
+                "detail": "Run 'python -m foundf_demo run' with the same data root.",
+                "synthetic": True,
+                "research_only": True,
+            },
+        )
 
 
 @app.get("/api/auth/status")
@@ -225,7 +246,11 @@ def auth_status(request: Request):
 def auth_login(payload: LoginRequest, request: Request):
     if not AUTH.enabled:
         return {"authenticated": True, "mode": "AUTH_DISABLED"}
-    client_key = request.client.host if request.client else "unknown"
+    client_key = client_rate_key(
+        request.client.host if request.client else None,
+        request.headers.get("x-forwarded-for"),
+        trusted_proxy_hosts=TRUSTED_PROXY_HOSTS,
+    )
     valid, reason = AUTH.authenticate(
         payload.username, payload.password, client_key=client_key
     )
@@ -529,6 +554,14 @@ def positions():
     return snap
 
 # ── Dashboard HTML ──────────────────────────────────
+
+@app.get("/demo", response_class=HTMLResponse)
+def synthetic_demo_dashboard():
+    html = Path(__file__).parent / "static" / "demo.html"
+    if not html.is_file():
+        raise HTTPException(status_code=404, detail="Demo dashboard not installed")
+    return HTMLResponse(html.read_text(encoding="utf-8"))
+
 
 @app.get("/", response_class=HTMLResponse)
 def dashboard():

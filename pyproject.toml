@@ -1,0 +1,107 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foundf"
+description = "Local-first, auditable and fail-closed quantitative investment research"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "chengfengxu1994"}]
+keywords = ["investment-research", "duckdb", "factor-investing", "walk-forward", "portfolio-risk"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial",
+]
+dynamic = ["version", "dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/chengfengxu1994/foundf"
+Repository = "https://github.com/chengfengxu1994/foundf"
+Issues = "https://github.com/chengfengxu1994/foundf/issues"
+Documentation = "https://github.com/chengfengxu1994/foundf/tree/main/docs"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<10",
+  "pytest-cov>=5,<8",
+  "ruff>=0.8,<1",
+  "mypy>=1.10,<2",
+  "pip-audit>=2.7,<3",
+  "hypothesis>=6,<7",
+  "build>=1,<2",
+]
+notebook = [
+  "jupyterlab>=4,<5",
+  "ipykernel>=6,<7",
+]
+benchmark = [
+  "vectorbt>=1.2,<2",
+  "backtesting>=0.3,<1",
+  "psutil>=5,<8",
+  "pyqlib>=0.9,<1",
+]
+
+[project.scripts]
+foundf-demo = "foundf_demo.__main__:main"
+foundf-audit = "scripts.audit_repository:main"
+foundf-benchmark = "benchmarks.run_benchmark:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "foundf.__version__"}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+  "adjust_engine*", "api*", "backtest_engine*", "benchmarks*", "config*",
+  "daily_review*", "data_provider*", "data_quality*", "factor_engine*",
+  "foundf*", "investment_agent*", "investment_behavior*", "portfolio_ai*",
+  "portfolio_manager*", "portfolio_optimizer*", "proxy_guard*", "quant_strategy*",
+  "research_engine*", "risk_engine*", "scripts*", "source_quality_engine*",
+  "source_registry*", "strategy_manager*", "universe_manager*", "user_profile*",
+]
+exclude = ["tests*", "archive", "data", "reports*", "audit*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"api" = ["static/*.html"]
+"config" = ["*.json", "schema/*.json"]
+"foundf" = ["py.typed"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["*.duckdb", "*.log", "*.png"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = [".venv*", "archive", "data", "reports"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.mypy]
+# The reference type-checking environment is Python 3.12; runtime CI also tests 3.10.
+python_version = "3.12"
+ignore_missing_imports = true
+follow_imports = "silent"
+check_untyped_defs = true
+warn_unused_ignores = true
+
+[tool.coverage.run]
+relative_files = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
