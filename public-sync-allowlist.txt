@@ -270,6 +270,7 @@ tests/test_benchmark_adapter.py
 tests/test_data_validation.py
 tests/test_demo_hash_integrity.py
 tests/test_demo_integration.py
+tests/test_docker_dependencies.py
 tests/test_docker_diagnostics.py
 tests/test_factor_kernel.py
 tests/test_metrics_properties.py

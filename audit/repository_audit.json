@@ -1,15 +1,15 @@
 {
   "schema_version": "foundf.repository_audit.v1",
-  "generated_at": "2026-12-08T00:33:23.406222+00:00",
+  "generated_at": "2026-12-08T01:10:50.504719+00:00",
   "repository": {
-    "head_sha": "ec1841be70f3e8817f90ec8c1ab20d360a4a56c0",
-    "candidate_files": 276,
-    "python_files": 210,
+    "head_sha": "e6c13c05bd1bc9f591c0b0f9592a855b2f9ab621",
+    "candidate_files": 277,
+    "python_files": 211,
     "audit_scope": "Every tracked and untracked non-ignored candidate file; audit/ outputs are generated separately."
   },
   "summary": {
     "status_counts": {
-      "NOT_APPLICABLE": 64,
+      "NOT_APPLICABLE": 65,
       "UNVERIFIED": 125,
       "VERIFIED": 87
     },
@@ -14715,6 +14715,52 @@
         "exception_suspects": [],
         "global_mutable_assignments": [],
         "numeric_literals": 10
+      }
+    },
+    {
+      "file_path": "tests/test_docker_dependencies.py",
+      "module_responsibility": "Synthetic regression fixtures and behavior verification",
+      "public_api": [
+        {
+          "name": "test_dashboard_image_includes_stable_api_scipy_dependency",
+          "kind": "FunctionDef",
+          "line": 4
+        }
+      ],
+      "dependencies": {
+        "internal": [],
+        "external": [
+          "pathlib"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 7,
+        "num_statements": 7,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "known_defects": [],
+      "technical_debt": [
+        "Maintain real assertions and platform compatibility; no production fixtures."
+      ],
+      "security_boundary": "Synthetic temporary fixtures; no external side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "NOT_APPLICABLE",
+      "source_metrics": {
+        "lines": 13,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 4
       }
     },
     {

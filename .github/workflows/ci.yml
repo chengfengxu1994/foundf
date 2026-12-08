@@ -164,6 +164,7 @@ jobs:
           docker build -f Dockerfile -t foundf-public-full:ci .
           docker build -f deploy/runtime/Dockerfile -t foundf-public-runtime:ci .
           docker build -f deploy/dashboard/Dockerfile -t foundf-public-demo:ci .
+          docker run --rm foundf-public-demo:ci python -c "import api.main"
       - name: Initialize synthetic data and run the dashboard container
         run: |
           docker volume create foundf-ci-demo

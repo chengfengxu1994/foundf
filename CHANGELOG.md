@@ -36,6 +36,7 @@ All notable public changes are documented here. The project intends to follow [S
 - Rejected unexpected binary files instead of silently skipping them during public content scans.
 - Pinned full/runtime Docker image dependencies to the reviewed runtime lockfile.
 - Normalized release-evidence paths to POSIX separators so Windows and Linux produce the same artifact contract.
+- Added SciPy to the Dashboard image for the stable API import chain and added an actual container import check to Docker CI.
 
 ### Security
 
