@@ -5,6 +5,8 @@ import hashlib
 import hmac
 import json
 
+import pytest
+
 from api.auth import AuthManager, client_rate_key, hash_password, verify_password
 
 
@@ -78,29 +80,29 @@ def test_non_ascii_wrong_username_is_invalid_and_rate_limited():
 
 def test_rate_key_prefers_rightmost_forwarded_for_entry():
     # 反代追加的最右项 = 真实对端；左侧条目可被客户端伪造，不采信
-    assert client_rate_key("192.0.2.1", "1.2.3.4, 203.0.113.7") == "203.0.113.7"
-    assert client_rate_key("192.0.2.1", "203.0.113.7") == "203.0.113.7"
+    assert client_rate_key("192.0.2.1", trusted_proxy_hosts="192.0.2.1", x_forwarded_for="1.2.3.4, 203.0.113.7") == "203.0.113.7"
+    assert client_rate_key("192.0.2.1", trusted_proxy_hosts="192.0.2.1", x_forwarded_for="203.0.113.7") == "203.0.113.7"
     # IPv6 对端同样支持
-    assert client_rate_key("192.0.2.1", "2001:db8::1") == "2001:db8::1"
+    assert client_rate_key("192.0.2.1", trusted_proxy_hosts="192.0.2.1", x_forwarded_for="2001:db8::1") == "2001:db8::1"
 
 
 def test_rate_key_falls_back_on_missing_or_invalid_forwarded_for():
     assert client_rate_key("192.0.2.5", None) == "192.0.2.5"
-    assert client_rate_key("192.0.2.5", "") == "192.0.2.5"
-    assert client_rate_key("192.0.2.5", "not-an-ip") == "192.0.2.5"
-    assert client_rate_key("192.0.2.5", "1.2.3.4, garbage") == "192.0.2.5"
+    assert client_rate_key("192.0.2.5", trusted_proxy_hosts="192.0.2.5", x_forwarded_for="") == "192.0.2.5"
+    assert client_rate_key("192.0.2.5", trusted_proxy_hosts="192.0.2.5", x_forwarded_for="not-an-ip") == "192.0.2.5"
+    assert client_rate_key("192.0.2.5", trusted_proxy_hosts="192.0.2.5", x_forwarded_for="1.2.3.4, garbage") == "192.0.2.5"
     assert client_rate_key(None, None) == "unknown"
     # 链路过长（>8 跳）视为异常，退回 host
     long_chain = ", ".join(f"192.0.2.{i}" for i in range(9))
     assert client_rate_key("192.0.2.5", long_chain) == "192.0.2.5"
     # 超长条目（非 IP 场景的防御）
-    assert client_rate_key("192.0.2.5", "a" * 64) == "192.0.2.5"
+    assert client_rate_key("192.0.2.5", trusted_proxy_hosts="192.0.2.5", x_forwarded_for="a" * 64) == "192.0.2.5"
 
 
 def test_rate_key_gives_independent_rate_buckets_per_client():
     auth = manager()
-    key_a = client_rate_key("192.0.2.1", "198.51.100.1")
-    key_b = client_rate_key("192.0.2.1", "198.51.100.2")
+    key_a = client_rate_key("192.0.2.1", trusted_proxy_hosts="192.0.2.1", x_forwarded_for="198.51.100.1")
+    key_b = client_rate_key("192.0.2.1", trusted_proxy_hosts="192.0.2.1", x_forwarded_for="198.51.100.2")
     assert key_a != key_b
     for _ in range(auth.max_failures):
         assert auth.authenticate("client", "wrong", key_a)[1] == "INVALID_CREDENTIALS"
@@ -111,3 +113,13 @@ def test_rate_key_gives_independent_rate_buckets_per_client():
     )[1] == "OK"
     # 无 XFF 时退回同一地址 → 桶共享（现状兜底语义保留并被显式断言）
     assert client_rate_key("192.0.2.1", None) == client_rate_key("192.0.2.1", None)
+
+
+def test_forwarded_header_is_ignored_for_untrusted_direct_clients():
+    assert client_rate_key("198.51.100.10", "203.0.113.8") == "198.51.100.10"
+    assert client_rate_key("127.0.0.1", "203.0.113.8") == "203.0.113.8"
+    assert client_rate_key(
+        "198.51.100.10", "203.0.113.8", trusted_proxy_hosts="",
+    ) == "198.51.100.10"
+    with pytest.raises(ValueError, match="explicit IP"):
+        client_rate_key("198.51.100.10", "203.0.113.8", trusted_proxy_hosts="*")

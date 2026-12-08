@@ -11,8 +11,10 @@ from scipy.stats import rankdata
 from backtest_engine.v2 import _turnover
 from quant_strategy.kernel import _capped_normalize
 
+NumericSeries = Sequence[float] | np.ndarray
 
-def _array(values: Sequence[float], *, positive: bool = False) -> np.ndarray:
+
+def _array(values: NumericSeries, *, positive: bool = False) -> np.ndarray:
     result = np.asarray(values, dtype=float)
     if result.ndim != 1 or result.size == 0 or not np.all(np.isfinite(result)):
         raise ValueError("values must be a non-empty one-dimensional finite series")
@@ -21,7 +23,7 @@ def _array(values: Sequence[float], *, positive: bool = False) -> np.ndarray:
     return result
 
 
-def simple_returns(prices: Sequence[float]) -> np.ndarray:
+def simple_returns(prices: NumericSeries) -> np.ndarray:
     values = _array(prices, positive=True)
     if values.size < 2:
         raise ValueError("at least two prices are required")
@@ -29,7 +31,7 @@ def simple_returns(prices: Sequence[float]) -> np.ndarray:
 
 
 def annualized_volatility(
-    returns: Sequence[float], *, periods_per_year: int = 252, ddof: int = 1
+    returns: NumericSeries, *, periods_per_year: int = 252, ddof: int = 1
 ) -> float:
     values = _array(returns)
     if values.size < 2:
@@ -40,7 +42,7 @@ def annualized_volatility(
 
 
 def annualized_sharpe(
-    returns: Sequence[float],
+    returns: NumericSeries,
     *,
     risk_free_rate_per_period: float = 0.0,
     periods_per_year: int = 252,
@@ -56,7 +58,7 @@ def annualized_sharpe(
 
 
 def annualized_sortino(
-    returns: Sequence[float],
+    returns: NumericSeries,
     *,
     risk_free_rate_per_period: float = 0.0,
     periods_per_year: int = 252,
@@ -79,13 +81,13 @@ def annualized_sortino(
     return float(np.mean(values) * periods_per_year / downside_deviation)
 
 
-def maximum_drawdown_from_nav(nav: Sequence[float]) -> float:
+def maximum_drawdown_from_nav(nav: NumericSeries) -> float:
     values = _array(nav, positive=True)
     peaks = np.maximum.accumulate(values)
     return float(np.min(values / peaks - 1.0))
 
 
-def cagr(nav: Sequence[float], *, periods_per_year: int = 252) -> float:
+def cagr(nav: NumericSeries, *, periods_per_year: int = 252) -> float:
     values = _array(nav, positive=True)
     if values.size < 2 or periods_per_year <= 0:
         raise ValueError("at least two NAV points and a positive period count are required")
@@ -94,8 +96,8 @@ def cagr(nav: Sequence[float], *, periods_per_year: int = 252) -> float:
 
 
 def information_coefficient(
-    factor_values: Sequence[float],
-    forward_returns: Sequence[float],
+    factor_values: NumericSeries,
+    forward_returns: NumericSeries,
     *,
     method: str = "spearman",
 ) -> float:
@@ -162,5 +164,5 @@ def convert_currency(amount: float, *, fx_rate: float) -> float:
     return float(amount * fx_rate)
 
 
-def total_return_from_adjusted_prices(prices: Sequence[float]) -> np.ndarray:
+def total_return_from_adjusted_prices(prices: NumericSeries) -> np.ndarray:
     return simple_returns(prices)

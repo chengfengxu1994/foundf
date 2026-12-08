@@ -46,6 +46,7 @@ The maintainer aims to acknowledge a complete report within 7 days and provide a
 - External collection and automation are disabled by default.
 - Demo data is synthetic and stored separately from the default warehouse.
 - Dashboard host binding defaults to loopback; use authentication and HTTPS before any network exposure.
+- Forwarded client headers are accepted only from explicit `FOUNDF_TRUSTED_PROXY_HOSTS` IP/CIDR entries, defaulting to loopback. Compose passes the same list to Uvicorn as `FORWARDED_ALLOW_IPS`. Wildcards are not supported.
 - Missing or invalid inputs fail closed rather than becoming default values.
 - CI includes Gitleaks, public-content policy checks, dependency review, and pip-audit using OSV. No scanner proves the absence of every vulnerability.
 

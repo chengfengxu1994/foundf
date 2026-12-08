@@ -32,7 +32,7 @@ Target: a legally licensed, fresh-cloneable research snapshot with credible CI.
 
 - Optional AI-assisted research summaries only after privacy, source attribution, output validation, and deterministic fallback review.
 - Additional dashboard accessibility and localization work.
-- Performance benchmarking only with published hardware, dataset size, methodology, and repeatable commands.
+- Expand the initial cross-engine benchmark with legally redistributable real-market fixtures, per-engine process isolation, and bounded large-scale walk-forward runs. Continue to publish hardware, dataset size, methodology, raw results, and repeatable commands; do not infer investment performance from synthetic inputs.
 - Simulated-account integrations only with clearly identified simulation accounts and operator-owned devices.
 
 Real-account automation is not a public roadmap item.

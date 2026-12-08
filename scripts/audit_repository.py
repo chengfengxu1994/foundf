@@ -80,9 +80,6 @@ KNOWN_DEFECTS = {
     "foundf_demo/synthetic.py": [
         "Synthetic weekday sessions and declared total-return semantics are not real exchange or corporate-action evidence."
     ],
-    "scripts/export_public_snapshot.py": [
-        "Missing source files are reported but are not yet fatal for required-release-file verification."
-    ],
 }
 DEBT_BY_PREFIX = {
     "deploy/adhoc": "Legacy research implementation; converge through a versioned compatibility adapter.",
@@ -96,6 +93,16 @@ DEBT_BY_PREFIX = {
     "source_registry/": "Source-governance behavior needs more direct regression coverage.",
     "source_quality_engine/": "Source-quality behavior needs more direct regression coverage.",
     "tests/": "Maintain real assertions and platform compatibility; no production fixtures.",
+}
+EVIDENCE_BY_PREFIX = {
+    "foundf/metrics.py": ["tests/test_metrics_reference.py", "tests/test_metrics_properties.py"],
+    "foundf/validation.py": ["tests/test_research_protocol.py"],
+    "quant_strategy/kernel.py": ["tests/test_factor_kernel.py", "tests/test_metrics_reference.py"],
+    "backtest_engine/v2/": ["tests/test_walk_forward.py", "tests/test_research_protocol.py"],
+    "benchmarks/": ["tests/test_benchmark_adapter.py", "tests/test_research_protocol.py"],
+    "foundf_demo/": ["tests/test_smoke_demo.py", "tests/test_demo_hash_integrity.py"],
+    "data_provider/validator.py": ["tests/test_data_validation.py"],
+    "scripts/check_public_snapshot.py": ["tests/test_public_snapshot_policy.py"],
 }
 DUPLICATE_IMPLEMENTATIONS = [
     {
@@ -161,7 +168,7 @@ def _dependencies(tree: ast.AST, path: Path, internal_names: set[str]) -> dict[s
                 internal.add(prefix)
             elif node.module:
                 top = node.module.split(".")[0]
-                (internal if (Path(top).exists() or top in {"foundf", "foundf_db", "foundf_demo"}) else external).add(node.module)
+                (internal if top in internal_names else external).add(node.module)
     return {"internal": sorted(internal), "external": sorted(external)}
 
 
@@ -271,6 +278,10 @@ def audit_tree(root: Path, coverage: dict[str, Any] | None = None) -> dict[str, 
             "numerical_correctness": {
                 "status": "NOT_APPLICABLE" if suffix not in CODE_SUFFIXES else "UNVERIFIED",
                 "evidence": [],
+                "independent_tests": [
+                    test for prefix, tests in EVIDENCE_BY_PREFIX.items()
+                    if name.startswith(prefix) for test in tests
+                ],
             },
             "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
             "verification_status": "CHECKED",
@@ -304,7 +315,6 @@ def audit_tree(root: Path, coverage: dict[str, Any] | None = None) -> dict[str, 
             entry["verification_status"] = _verification(name, coverage_summary)
             if name in KNOWN_DEFECTS:
                 entry["numerical_correctness"]["status"] = "KNOWN_DEFECT"
-                entry["numerical_correctness"]["evidence"] = list(KNOWN_DEFECTS[name])
                 entry["recommended_action"] = "Resolve or explicitly version the documented defect while preserving legacy reproducibility."
             elif coverage_summary.get("covered_lines", 0) > 0:
                 entry["numerical_correctness"]["status"] = "TESTED_BEHAVIOR_NOT_PROVEN"
@@ -344,12 +354,13 @@ def audit_tree(root: Path, coverage: dict[str, Any] | None = None) -> dict[str, 
     }
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--coverage", type=Path, default=Path("coverage.json"))
     parser.add_argument("--output", type=Path, default=Path("audit/repository_audit.json"))
-    args = parser.parse_args()
+    parser.add_argument("--fail-on-cycles", action="store_true")
+    args = parser.parse_args(argv)
     root = args.root.resolve()
     coverage_path = args.coverage if args.coverage.is_absolute() else root / args.coverage
     coverage = json.loads(coverage_path.read_text(encoding="utf-8")) if coverage_path.is_file() else None
@@ -358,7 +369,7 @@ def main() -> int:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(output), **report["repository"], **report["summary"]}, indent=2))
-    return 0
+    return 1 if args.fail_on_cycles and report["import_cycles"] else 0
 
 
 if __name__ == "__main__":

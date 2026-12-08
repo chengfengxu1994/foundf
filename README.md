@@ -149,10 +149,27 @@ cp .env.example .env
 # Keep real values local. Never commit .env.
 ```
 
+## Python package API
+
+Install the typed public API with `python -m pip install .`, or use `python -m pip install '.[dev]'` for development tools and `python -m pip install '.[benchmark]'` for optional cross-engine adapters.
+
+```python
+from foundf import simple_returns, annualized_sharpe
+
+returns = simple_returns([100.0, 101.0, 99.0, 104.0])
+print(annualized_sharpe(returns))
+```
+
+See [API reference](docs/API_REFERENCE.md), the [minimal script](examples/minimal_research.py), and the [notebook example](examples/minimal_research.ipynb). Build wheel and sdist with `python -m build --wheel --sdist`.
+
+The [cross-engine benchmark](benchmarks/README.md) publishes its exact execution contract, pinned optional environment, full NAV/cost series, and raw timing data. External engines retain their own licenses; the benchmark extra is not needed for the core demo.
+
 ## Development and verification
 
 ```bash
 ruff check .
+mypy foundf
+python scripts/audit_repository.py --root . --fail-on-cycles
 python -m pytest -q -m "not integration"
 python -m pytest -q -m integration
 python scripts/check_public_snapshot.py

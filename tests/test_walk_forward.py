@@ -134,3 +134,83 @@ def test_overlapping_membership_is_rejected(warehouse):
     with pytest.raises(WalkForwardDataError) as caught:
         run(engine, memberships_override=overlap)
     assert caught.value.code == "MEMBERSHIP_INTERVAL_OVERLAP"
+
+
+def test_future_price_updates_do_not_change_training_snapshot(warehouse):
+    engine = WalkForwardEngine(
+        warehouse, train_months=12, test_months=3, step_months=3,
+        minimum_universe_size=2, minimum_train_sessions=120, minimum_test_sessions=20,
+    )
+    observed = []
+
+    def capture(training, context):
+        if context.index == 0:
+            observed.append(training)
+        return {"AAA": 0.6, "BBB": 0.3}
+
+    run(engine, strategy=capture)
+    first_train_end = engine.build_windows("2023-01-02", "2025-03-31")[0]["train_end"]
+    warehouse.query(
+        "UPDATE daily_price SET close = close * 1000 WHERE date > CAST(? AS DATE)",
+        [first_train_end.isoformat()],
+    )
+    run(engine, strategy=capture)
+    assert observed[0] == observed[1]
+
+
+def _pit_execution_plan(warehouse, statuses=None, delist=False, missing_benchmark=False):
+    days = [date(2024, 1, 2) + timedelta(days=index) for index in range(4)]
+    prices = {"AAA": {}, "BBB": {}, "BENCHMARK": {}}
+    for index, day in enumerate(days):
+        prices["BBB"][day] = {"open": 50.0, "close": 50.0 + index}
+        prices["BENCHMARK"][day] = {"open": 200.0, "close": 200.0 + index}
+        if index != 1:
+            prices["AAA"][day] = {"open": 100.0, "close": 100.0 + index * 10}
+    if missing_benchmark:
+        del prices["BENCHMARK"][days[2]]
+
+    class StatusView:
+        def trade_status(self, symbol, day):
+            return (statuses or {}).get((symbol, day))
+
+    engine = WalkForwardEngine(
+        warehouse, pit_v2_mode=True, minimum_test_sessions=4,
+        pit_status_view=StatusView(),
+    )
+    return engine._pit_v2_exec_plan(
+        window={"test_start": days[0], "test_end": days[-1]},
+        index=0,
+        selected=("AAA", "BBB"),
+        benchmark_symbol="BENCHMARK",
+        all_prices=prices,
+        membership_end={"AAA": days[1] if delist else None, "BBB": None},
+    ), days
+
+
+def test_pit_execution_carries_only_explicit_suspension(warehouse):
+    result, days = _pit_execution_plan(
+        warehouse, statuses={("AAA", date(2024, 1, 3)): 0},
+    )
+    assert result["closes"]["AAA"][days[1]] == 100.0
+    assert result["suspension_carry_days"] == 1
+    assert result["delisting_exits"] == 0
+
+
+def test_pit_execution_freezes_delisted_value_after_last_available_close(warehouse):
+    result, days = _pit_execution_plan(warehouse, delist=True)
+    assert result["closes"]["AAA"][days[1]] == 100.0
+    assert result["closes"]["AAA"][days[-1]] == 100.0
+    assert result["delisting_exits"] == 1
+
+
+def test_pit_execution_rejects_unexplained_price_and_benchmark_gaps(warehouse):
+    with pytest.raises(WalkForwardDataError) as caught:
+        _pit_execution_plan(warehouse)
+    assert caught.value.code == "PRICE_DATA_GAP"
+    with pytest.raises(WalkForwardDataError) as caught:
+        _pit_execution_plan(
+            warehouse,
+            statuses={("AAA", date(2024, 1, 3)): 0},
+            missing_benchmark=True,
+        )
+    assert caught.value.code == "BENCHMARK_SESSION_MISSING"

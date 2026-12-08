@@ -34,3 +34,9 @@ def test_public_policy_does_not_print_matched_sensitive_values(tmp_path):
     (tmp_path / "unsafe.md").write_text("FOUNDF_ADB_SERIAL=unique-private-value\n", encoding="utf-8")
     findings = scan_files(tmp_path, ["unsafe.md"])
     assert "unique-private-value" not in repr(findings)
+
+
+def test_public_policy_rejects_unknown_binary_instead_of_skipping(tmp_path):
+    (tmp_path / "unexpected.bin").write_bytes(b"\xff\xfe\x00\x80")
+    findings = scan_files(tmp_path, ["unexpected.bin"])
+    assert findings == [{"file": "unexpected.bin", "kind": "unexpected_binary_file"}]

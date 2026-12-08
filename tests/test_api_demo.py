@@ -7,6 +7,7 @@ pytestmark = pytest.mark.integration
 from fastapi.testclient import TestClient
 
 from api.main import app
+from foundf import __version__
 from foundf_demo import run_demo
 
 
@@ -27,7 +28,7 @@ def test_demo_api_and_dashboard_use_real_generated_result(tmp_path, monkeypatch)
         response = client.get("/api/demo")
         page = client.get("/demo")
     assert status.status_code == 200
-    assert status.json()["version"] == "0.1.0-dev.0"
+    assert status.json()["version"] == __version__
     assert response.status_code == 200
     assert response.json()["dataset"]["sha256"] == generated["dataset"]["sha256"]
     assert response.json()["automatic_trade_allowed"] is False

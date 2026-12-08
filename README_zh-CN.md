@@ -146,10 +146,27 @@ cp .env.example .env
 # 真实值仅保留在本机，绝不提交 .env。
 ```
 
+## Python 包 API
+
+使用 `python -m pip install .` 安装带类型标记的公开 API；开发工具使用 `python -m pip install '.[dev]'`，跨引擎适配器使用 `python -m pip install '.[benchmark]'`。
+
+```python
+from foundf import simple_returns, annualized_sharpe
+
+returns = simple_returns([100.0, 101.0, 99.0, 104.0])
+print(annualized_sharpe(returns))
+```
+
+参见 [API 参考](docs/API_REFERENCE.md)、[最小脚本](examples/minimal_research.py)和 [Notebook 示例](examples/minimal_research.ipynb)。使用 `python -m build --wheel --sdist` 构建发行包。
+
+[跨引擎 Benchmark](benchmarks/README.md) 公开执行合同、固定可选依赖、逐点 NAV/费用及原始耗时。外部引擎保留各自许可证；核心 Demo 不需要安装 benchmark 额外依赖。
+
 ## 开发与验证
 
 ```bash
 ruff check .
+mypy foundf
+python scripts/audit_repository.py --root . --fail-on-cycles
 python -m pytest -q -m "not integration"
 python -m pytest -q -m integration
 python scripts/check_public_snapshot.py

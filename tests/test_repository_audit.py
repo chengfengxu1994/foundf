@@ -4,6 +4,7 @@ import json
 import subprocess
 
 from scripts.audit_repository import STATUSES, audit_tree
+from scripts.audit_repository import main as audit_main
 
 
 def test_audit_tree_detects_cycles_coverage_and_source_metrics(tmp_path):
@@ -36,9 +37,15 @@ def test_audit_tree_detects_cycles_coverage_and_source_metrics(tmp_path):
     assert first["verification_status"] == "VERIFIED"
     assert first["test_coverage"]["percent_covered"] == 50
     assert first["source_metrics"]["numeric_literals"] >= 2
+    assert first["dependencies"]["internal"] == ["b"]
     assert report["files"][1]["verification_status"] == "UNVERIFIED"
     assert set(STATUSES) == {"CHECKED", "VERIFIED", "UNVERIFIED", "NOT_APPLICABLE"}
     json.dumps(report)
+    output = tmp_path / "audit-result.json"
+    assert audit_main([
+        "--root", str(tmp_path), "--fail-on-cycles", "--output", str(output),
+    ]) == 1
+    assert json.loads(output.read_text(encoding="utf-8"))["import_cycles"] == [["a.py", "b.py"]]
 
 
 def test_audit_excludes_generated_audit_outputs(tmp_path):

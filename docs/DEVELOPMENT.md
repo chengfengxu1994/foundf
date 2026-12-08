@@ -50,6 +50,8 @@ python -m pip install -r requirements-dev.txt
 
 ```bash
 ruff check .
+mypy foundf
+python scripts/audit_repository.py --root . --fail-on-cycles
 python -m pytest -q -m "not integration"
 python -m pytest -q -m integration
 python -m pytest -q --cov=. --cov-report=term-missing
@@ -62,6 +64,8 @@ git diff --check
 ```
 
 The repository-wide coverage percentage includes untested legacy/provider modules. Do not relabel it as critical-path coverage or add a cosmetic badge. Improve tests with meaningful invariants and failure cases.
+
+The focused mypy gate covers the stable `foundf` package in the Python 3.12 reference environment. Runtime CI separately tests Python 3.10. Optional cross-engine setup and raw benchmark commands are in `../benchmarks/README.md`; do not install optional engines into a production runtime merely to run core tests.
 
 ## Before committing
 

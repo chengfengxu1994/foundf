@@ -3,7 +3,7 @@ volumes:
 
 services:
   demo-init:
-    image: foundf-public-demo:local
+    image: ${FOUNDF_DEMO_IMAGE:-foundf-public-demo:local}
     build:
       context: .
       dockerfile: deploy/dashboard/Dockerfile
@@ -25,6 +25,7 @@ services:
     command: ["python", "-m", "foundf_demo", "run", "--root", "/app/data/demo"]
 
   api:
+    image: ${FOUNDF_DEMO_IMAGE:-foundf-public-demo:local}
     volumes:
       - foundf-demo-data:/app/data
     depends_on:

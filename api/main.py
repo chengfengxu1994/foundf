@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query, Request
+from foundf import __version__
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
@@ -62,8 +63,9 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports/reconciliation"
 SIM_REVIEW_REPORTS = ROOT / "reports/sim_review"
 CONFIG = ROOT / "config"
+TRUSTED_PROXY_HOSTS = os.getenv("FOUNDF_TRUSTED_PROXY_HOSTS", "127.0.0.1,::1")
 
-app = FastAPI(title="FoundF Portfolio API", version="0.1.0-dev.0")
+app = FastAPI(title="FoundF Portfolio API", version=__version__)
 cors_origins = [
     item.strip()
     for item in os.getenv("FOUNDF_CORS_ORIGINS", "").split(",")
@@ -210,7 +212,7 @@ async def stop_market_watch_collector() -> None:
 
 @app.get("/api/status")
 def status():
-    return {"status": "ok", "version": "0.1.0-dev.0", "date": date.today().isoformat()}
+    return {"status": "ok", "version": __version__, "date": date.today().isoformat()}
 
 
 @app.get("/api/demo")
@@ -247,6 +249,7 @@ def auth_login(payload: LoginRequest, request: Request):
     client_key = client_rate_key(
         request.client.host if request.client else None,
         request.headers.get("x-forwarded-for"),
+        trusted_proxy_hosts=TRUSTED_PROXY_HOSTS,
     )
     valid, reason = AUTH.authenticate(
         payload.username, payload.password, client_key=client_key

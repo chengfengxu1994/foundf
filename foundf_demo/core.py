@@ -255,6 +255,8 @@ def healthcheck(root: str | Path | None = None) -> dict[str, Any]:
         "result_contract_valid": False,
         "database_read_only_query": False,
         "synthetic_and_research_only": False,
+        "dataset_hash_valid": False,
+        "evidence_hash_valid": False,
     }
     errors: list[str] = []
     payload: dict[str, Any] = {}
@@ -286,10 +288,36 @@ def healthcheck(root: str | Path | None = None) -> dict[str, Any]:
                 checks["database_read_only_query"] = bool(
                     row and row[0] > 0 and row[1] == 1
                 )
+                if checks["database_read_only_query"] and isinstance(payload, dict):
+                    cursor = connection.execute(
+                        "SELECT date, symbol, open, high, low, close, volume, amount, "
+                        "adj_factor, source, quality_score FROM daily_price ORDER BY symbol, date"
+                    )
+                    columns = [item[0] for item in cursor.description]
+                    records = [dict(zip(columns, values)) for values in cursor.fetchall()]
+                    expected_hash = payload.get("dataset", {}).get("sha256")
+                    checks["dataset_hash_valid"] = (
+                        isinstance(expected_hash, str)
+                        and _sha256(records) == expected_hash
+                    )
             finally:
                 connection.close()
         except Exception as exc:
             errors.append(f"database:{type(exc).__name__}")
+    evidence_path = demo_root / "walk_forward_evidence.json"
+    if isinstance(payload, dict) and evidence_path.is_file():
+        try:
+            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+            expected_hash = payload.get("walk_forward", {}).get("evidence_sha256")
+            checks["evidence_hash_valid"] = (
+                isinstance(expected_hash, str) and _sha256(evidence) == expected_hash
+            )
+        except (OSError, ValueError, TypeError, AttributeError) as exc:
+            errors.append(f"evidence:{type(exc).__name__}")
+    if not checks["dataset_hash_valid"]:
+        errors.append("DEMO_DATASET_HASH_MISMATCH")
+    if not checks["evidence_hash_valid"]:
+        errors.append("DEMO_EVIDENCE_HASH_MISMATCH")
     if not checks["result_contract_valid"]:
         errors.append("DEMO_RESULT_INVALID")
     if not checks["database_read_only_query"]:

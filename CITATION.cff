@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use FoundF, please cite the public software repository."
 title: "FoundF: Auditable local-first investment research with Python and DuckDB"
 type: software
+version: 0.1.0a1
 license: Apache-2.0
 repository-code: "https://github.com/chengfengxu1994/foundf"
 url: "https://github.com/chengfengxu1994/foundf"

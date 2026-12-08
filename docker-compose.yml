@@ -51,7 +51,7 @@ x-runtime-common: &runtime-common
 
 services:
   api:
-    image: foundf-public-api:local
+    image: ${FOUNDF_API_IMAGE:-foundf-public-api:local}
     build:
       context: .
       dockerfile: deploy/dashboard/Dockerfile
@@ -93,6 +93,8 @@ services:
       - DASHBOARD_SESSION_SECONDS=${DASHBOARD_SESSION_SECONDS:-28800}
       - DASHBOARD_COOKIE_SECURE=${DASHBOARD_COOKIE_SECURE:-false}
       - FOUNDF_CORS_ORIGINS=${FOUNDF_CORS_ORIGINS:-}
+      - FOUNDF_TRUSTED_PROXY_HOSTS=${FOUNDF_TRUSTED_PROXY_HOSTS:-127.0.0.1,::1}
+      - FORWARDED_ALLOW_IPS=${FOUNDF_TRUSTED_PROXY_HOSTS:-127.0.0.1,::1}
       - EXTERNAL_INTELLIGENCE_ENABLED=${EXTERNAL_INTELLIGENCE_ENABLED:-false}
       - BLOOMBERG_ENABLED=${BLOOMBERG_ENABLED:-false}
       - BLOOMBERG_ENTITLEMENT_CONFIRMED=${BLOOMBERG_ENTITLEMENT_CONFIRMED:-false}

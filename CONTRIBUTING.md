@@ -52,6 +52,8 @@ Add or update tests for every behavior change. Tests must exercise real calculat
 
 ```bash
 ruff check .
+mypy foundf
+python scripts/audit_repository.py --root . --fail-on-cycles
 python -m pytest -q -m "not integration"
 python -m pytest -q -m integration
 python scripts/check_public_snapshot.py

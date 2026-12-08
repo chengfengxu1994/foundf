@@ -15,6 +15,10 @@ All notable public changes are documented here. The project intends to follow [S
 - Daily regression, weekly full-validation, and monthly read-only maintenance workflows.
 - Extensive provider, PIT input, portfolio, governance, authentication, data-health, and scheduler regression tests, plus a date-aligned beta successor helper.
 - English and Chinese READMEs, contributor/security/community documents, roadmap, citation metadata, issue/PR templates, release process, and reviewed public-export tooling.
+- Typed `foundf` metrics and time-splitting APIs, a single package/API version source, wheel/sdist builds, CLI entry points, and minimal script/notebook examples.
+- Machine-readable full-candidate repository audit with import-cycle checks, independent mathematical/property tests, and explicit legacy numerical-compatibility boundaries.
+- Optional VectorBT/Backtesting.py execution adapters and Qlib rolling-window protocol comparison, with pinned versions, input hashes, and raw NAV/cost/time evidence.
+- CycloneDX SBOM generation, release-evidence manifests, CodeQL, demo database/evidence hash checks, and fail-closed required-file export verification.
 
 ### Fixed
 
@@ -27,11 +31,16 @@ All notable public changes are documented here. The project intends to follow [S
 - Ignored non-manifest directories when selecting the latest backup manifest.
 - Rejected non-finite/non-positive prices in the pure factor kernel and excluded them in the stateful factor engine.
 - Removed an unnecessary pytest import mode that conflicted with coverage collection in the public suite.
+- Corrected benchmark cash accounting across overnight gaps, reserved transaction fees, retained exact integer-share orders, and used explicit position closing in the Backtesting.py adapter.
+- Corrected NumPy-array type annotations and added focused mypy checks for the stable `foundf` package.
+- Rejected unexpected binary files instead of silently skipping them during public content scans.
+- Pinned full/runtime Docker image dependencies to the reviewed runtime lockfile.
 
 ### Security
 
 - Added positive-allowlist public snapshot checks and an export tool that never copies Git history or pushes automatically.
 - No real account, device, private runtime data, or live-trading capability was added.
+- Restricted forwarded client-IP trust to explicit proxy IP/CIDR allowlists shared with Uvicorn; direct untrusted clients cannot select their own rate-limit bucket.
 
 ## Initial public snapshot
 

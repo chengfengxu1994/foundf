@@ -119,3 +119,30 @@ def test_invalid_inputs_fail_closed():
         annualized_sortino([0.01, -0.01, 0.02], ddof=1)
     with pytest.raises(ValueError):
         convert_currency(100, fx_rate=0)
+
+
+def test_qlib_metric_reference_preserves_distinct_return_conventions():
+    pytest.importorskip("qlib")
+    from qlib.contrib.evaluate import risk_analysis
+
+    returns = pd.Series([0.01, -0.005, 0.02, -0.01])
+    arithmetic = risk_analysis(returns, N=252, freq=None, mode="sum")
+    compounded = risk_analysis(returns, N=252, freq=None, mode="product")
+    nav = np.r_[1.0, (1.0 + returns).cumprod().to_numpy()]
+    assert arithmetic.loc["information_ratio", "risk"] == pytest.approx(
+        annualized_sharpe(returns)
+    )
+    assert arithmetic.loc["annualized_return", "risk"] == pytest.approx(
+        returns.mean() * 252
+    )
+    assert compounded.loc["annualized_return", "risk"] == pytest.approx(
+        cagr(nav, periods_per_year=252)
+    )
+    assert compounded.loc["max_drawdown", "risk"] == pytest.approx(
+        maximum_drawdown_from_nav(nav)
+    )
+    initial_loss = risk_analysis(
+        pd.Series([-0.10, 0.01]), N=252, freq=None, mode="product",
+    )
+    assert initial_loss.loc["max_drawdown", "risk"] == 0.0
+    assert maximum_drawdown_from_nav([1.0, 0.9, 0.909]) == pytest.approx(-0.10)

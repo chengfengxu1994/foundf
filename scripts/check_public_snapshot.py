@@ -12,7 +12,8 @@ from pathlib import Path, PurePosixPath
 FORBIDDEN_PREFIXES = ("data/", "reports/", ".secrets/", ".agent-artifacts/", "history/")
 FORBIDDEN_SUFFIXES = {
     ".db", ".sqlite", ".sqlite3", ".duckdb", ".parquet", ".log", ".apk", ".aab",
-    ".pem", ".p12", ".pfx", ".key",
+    ".pem", ".p12", ".pfx", ".key", ".zip", ".gz", ".tar", ".whl",
+    ".exe", ".dll", ".so", ".dylib", ".pickle", ".pkl", ".npz", ".npy",
 }
 PRIVATE_ABSOLUTE_PATH = re.compile(r"(?<![\w])/(?:srv|home|Users|root)/[^\s`\"']+")
 WINDOWS_PROFILE_PATH = re.compile(r"(?i)\b[A-Z]:\\(?:Users|ProgramData)\\[^\s`\"']+")
@@ -51,7 +52,7 @@ def scan_files(root: Path, files: list[str]) -> list[dict[str, object]]:
         if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp"}:
             if not name.startswith("docs/assets/") or "demo" not in path.stem:
                 findings.append({"file": name, "kind": "unreviewed_image"})
-                continue
+            continue
         source = root / path
         if source.is_symlink():
             findings.append({"file": name, "kind": "symlink_not_allowed"})
@@ -65,6 +66,7 @@ def scan_files(root: Path, files: list[str]) -> list[dict[str, object]]:
         try:
             text = source.read_text(encoding="utf-8")
         except UnicodeDecodeError:
+            findings.append({"file": name, "kind": "unexpected_binary_file"})
             continue
         for line_number, line in enumerate(text.splitlines(), start=1):
             checks = (

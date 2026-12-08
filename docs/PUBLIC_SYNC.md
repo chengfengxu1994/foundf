@@ -37,6 +37,7 @@ Review each staged file against the public branch, manually apply only intended 
 
 ```bash
 python scripts/check_public_snapshot.py
+python scripts/verify_public_export.py --root .
 gitleaks git --redact=100 .
 python -m pytest -q
 python -m foundf_demo run
@@ -44,5 +45,7 @@ python -m foundf_demo health
 git diff --check
 git diff
 ```
+
+`check_public_snapshot.py` enforces content/path policy and rejects unexpected binary files. `verify_public_export.py` additionally requires release files, rejects candidates outside the allowlist, and records source hashes. The generated report excludes its own changing content from that hash map; `release_provenance.py` records the final report's external hash. Neither report is a signature or a release approval.
 
 Inspect the actual complete diff, including documentation and binary provenance. Only a reviewed normal commit and pull request may update the public branch. Production databases and services are not part of this workflow.

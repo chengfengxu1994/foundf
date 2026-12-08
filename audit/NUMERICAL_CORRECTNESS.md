@@ -2,7 +2,7 @@
 
 ## Independent verification performed
 
-The public suite now includes 13 focused mathematical tests and five property-based test functions with 40 generated cases each. Implementations are compared with manual formulas, NumPy, pandas, and the existing production contract rather than with the implementation’s own output alone.
+The public suite includes focused mathematical tests and five property-based test functions with 40 generated cases each. Implementations are compared with manual formulas, NumPy, pandas, and the existing production contract rather than with the implementation’s own output alone.
 
 | Area | Independent reference and result |
 | --- | --- |
@@ -28,7 +28,15 @@ The public suite now includes 13 focused mathematical tests and five property-ba
 4. **CAGR test assumption:** the test fixture, not the implementation, incorrectly treated one interval as one year. The expected period count is now explicit.
 5. **Sortino observation gate:** one downside return is insufficient for the default ddof=1 calculation and fails closed; the reference case uses two downside returns.
 
-These fixes affect the new stable API and the aligned beta helper. They do not silently alter historical strategy output.
+6. **Benchmark target-value semantics:** an intermediate VectorBT adapter confused dollar targets with share amounts. The shared protocol now emits exact integer-share orders, and every engine executes that same ledger.
+7. **Benchmark cash accounting:** an intermediate adapter charged one-sided turnover rather than actual buy/sell notional and could leave negative cash. It now solves fee-aware targets, uses whole shares, and reconciles overnight gaps at the execution open.
+8. **Backtesting.py closing semantics:** the adapter now uses `Position.close()` for reductions/exits instead of creating a new opposing trade. Rejected orders fail the adapter rather than being reported as valid parity.
+
+These benchmark fixes affect only the new comparison adapters, not historical production strategy output. The other fixes affect the new stable API and aligned beta helper; neither silently changes legacy strategy calculations.
+
+## Qlib numerical reference
+
+Qlib 0.9.7's `risk_analysis` is executed against a known return series. With an explicit `N=252`, arithmetic information ratio matches FoundF's zero-risk-free-rate Sharpe; `product` mode annualized return and drawdown match the geometric NAV reference. Qlib's default daily scaler is 238, its arithmetic accumulation is not geometric CAGR, and its product-mode volatility uses log returns. Qlib's product-mode drawdown also omits an initial NAV=1 observation; an initial-loss fixture is explicitly different from FoundF's running-peak contract. These are reported as distinct conventions, not forced into a single number. See `tests/test_metrics_reference.py` and [Qlib's implementation](https://github.com/microsoft/qlib/blob/v0.9.7/qlib/contrib/evaluate.py).
 
 ## Legacy call-chain boundary
 

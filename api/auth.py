@@ -62,22 +62,28 @@ def verify_password(password: str, encoded: str) -> bool:
     return hmac.compare_digest(actual, expected)
 
 
-def client_rate_key(client_host: str | None, x_forwarded_for: str | None) -> str:
-    """登录限流的客户端键（FF-LONG-D 缺陷修补）。
-
-    缺陷：容器内 uvicorn 未开 ``--proxy-headers``，经 Caddy 反代的全部
-    请求在 ``request.client.host`` 上都显示同一网桥地址——限流桶被全体
-    客户端共享：外部任何人 5 次失败登录即可锁死站长自己的登录（共享桶
-    DoS），不同客户端之间也互相干扰。
-
-    规则：存在 ``X-Forwarded-For`` 时取**最右**项（由本机反代追加 =
-    真实 TCP 对端；左侧条目可被客户端伪造，不采信）；最右项不是合法
-    IP、链路过长或无 XFF 时退回 ``client_host``。绕过 Caddy 直连容器
-    仅本机可达（端口只绑 127.0.0.1），伪造 XFF 的前提已是本机权限，
-    不扩大攻击面。
-    """
+def client_rate_key(
+    client_host: str | None,
+    x_forwarded_for: str | None,
+    *,
+    trusted_proxy_hosts: str = "127.0.0.1,::1",
+) -> str:
+    """Return a rate-limit key without trusting forwarded headers from arbitrary peers."""
 
     fallback = (client_host or "unknown").strip() or "unknown"
+    try:
+        peer = ipaddress.ip_address(fallback)
+    except ValueError:
+        return fallback
+    try:
+        trusted_networks = [
+            ipaddress.ip_network(item.strip(), strict=False)
+            for item in trusted_proxy_hosts.split(",") if item.strip()
+        ]
+    except ValueError as exc:
+        raise ValueError("trusted proxy hosts must be explicit IP addresses or CIDR networks") from exc
+    if not trusted_networks or not any(peer in network for network in trusted_networks):
+        return fallback
     if not isinstance(x_forwarded_for, str):
         return fallback
     entries = [entry.strip() for entry in x_forwarded_for.split(",")]

@@ -13,7 +13,11 @@
 ## Run and verify
 
 - [`DEMO.md`](DEMO.md): deterministic synthetic data, exact execution path, CLI, Docker, and HTTP smoke test.
+- [`API_REFERENCE.md`](API_REFERENCE.md): typed public metrics, validation, packaging, and compatibility contracts.
 - [`DEVELOPMENT.md`](DEVELOPMENT.md): authoritative module routing and change-specific verification.
+- [`../benchmarks/README.md`](../benchmarks/README.md): cross-engine execution contract, raw evidence, and reproducible commands.
+- [`../audit/README.md`](../audit/README.md): source audit, numerical correctness, and generated evidence index.
+- [`../audit/COMPETITIVE_BENCHMARK.md`](../audit/COMPETITIVE_BENCHMARK.md): executed reference engines, semantic differences, and result limitations.
 - [`DATA_SOURCE_SETUP.md`](DATA_SOURCE_SETUP.md): optional provider credentials and operator responsibilities.
 - [`PROJECT_VISION.md`](PROJECT_VISION.md): long-term goals; aspirational items are not evidence of current capability.
 

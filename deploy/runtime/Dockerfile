@@ -8,9 +8,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 ARG PIP_INDEX_URL=https://pypi.org/simple
-COPY requirements.txt ./
+COPY requirements-lock.txt ./
 RUN python -m pip install --no-cache-dir --index-url "${PIP_INDEX_URL}" \
-    --retries 5 --timeout 60 -r requirements.txt
+    --retries 5 --timeout 60 -r requirements-lock.txt
 
 COPY . .
 RUN mkdir -p /app/data /app/reports /tmp/.cache \

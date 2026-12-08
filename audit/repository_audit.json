@@ -1,21 +1,21 @@
 {
   "schema_version": "foundf.repository_audit.v1",
-  "generated_at": "2026-12-07T13:33:48.391062+00:00",
+  "generated_at": "2026-12-08T00:33:23.406222+00:00",
   "repository": {
-    "head_sha": "b9d3f19efdc04302a4d95af81b6028183f497335",
-    "candidate_files": 253,
-    "python_files": 193,
+    "head_sha": "ec1841be70f3e8817f90ec8c1ab20d360a4a56c0",
+    "candidate_files": 276,
+    "python_files": 210,
     "audit_scope": "Every tracked and untracked non-ignored candidate file; audit/ outputs are generated separately."
   },
   "summary": {
     "status_counts": {
-      "NOT_APPLICABLE": 56,
-      "UNVERIFIED": 123,
-      "VERIFIED": 74
+      "NOT_APPLICABLE": 64,
+      "UNVERIFIED": 125,
+      "VERIFIED": 87
     },
     "import_cycles": 0,
     "long_modules": 39,
-    "exception_suspects_requiring_review_not_automatic_defects": 92,
+    "exception_suspects_requiring_review_not_automatic_defects": 91,
     "duplicate_implementation_areas": 3,
     "coverage_scope": "coverage.json summary is reported per file; static AST analysis is not numerical proof."
   },
@@ -34,7 +34,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review unclassified file type and reject unexpected binary artifacts.",
       "verification_status": "UNVERIFIED",
@@ -59,7 +60,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -84,7 +86,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review unclassified file type and reject unexpected binary artifacts.",
       "verification_status": "UNVERIFIED",
@@ -109,7 +112,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -134,7 +138,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -159,7 +164,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -184,7 +190,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -209,7 +216,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -234,7 +242,34 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
+      "verification_status": "UNVERIFIED",
+      "source_metrics": {
+        "lines": 0,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": []
+      }
+    },
+    {
+      "file_path": ".github/workflows/codeql.yml",
+      "module_responsibility": "CI, security, dependency, and community automation",
+      "public_api": [],
+      "dependencies": {
+        "internal": [],
+        "external": []
+      },
+      "test_coverage": null,
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "NOT_APPLICABLE",
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -259,7 +294,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -284,7 +320,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -309,7 +346,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review unclassified file type and reject unexpected binary artifacts.",
       "verification_status": "UNVERIFIED",
@@ -334,7 +372,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -359,7 +398,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -384,7 +424,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -409,7 +450,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -434,7 +476,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -459,7 +502,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -484,7 +528,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -509,7 +554,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -534,7 +580,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -559,7 +606,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -584,7 +632,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -609,7 +658,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -634,7 +684,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -659,7 +710,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -718,7 +770,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -755,7 +808,7 @@
         {
           "name": "AuthManager",
           "kind": "ClassDef",
-          "line": 97
+          "line": 103
         }
       ],
       "dependencies": {
@@ -778,13 +831,13 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 114,
-        "num_statements": 141,
-        "percent_covered": 80.85106382978724,
+        "covered_lines": 122,
+        "num_statements": 151,
+        "percent_covered": 80.79470198675497,
         "percent_covered_display": "81",
-        "missing_lines": 27,
+        "missing_lines": 29,
         "excluded_lines": 0,
-        "percent_statements_covered": 80.85106382978724,
+        "percent_statements_covered": 80.79470198675497,
         "percent_statements_covered_display": "81"
       },
       "known_defects": [],
@@ -792,16 +845,17 @@
       "security_boundary": "Public read-only projection; authentication required when enabled; no order routing",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
       "source_metrics": {
-        "lines": 233,
+        "lines": 239,
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": [],
-        "numeric_literals": 36
+        "numeric_literals": 37
       }
     },
     {
@@ -841,7 +895,8 @@
       "security_boundary": "Public read-only projection; authentication required when enabled; no order routing",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -912,7 +967,8 @@
       "security_boundary": "Public read-only projection; authentication required when enabled; no order routing",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -969,7 +1025,8 @@
       "security_boundary": "Public read-only projection; authentication required when enabled; no order routing",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -988,217 +1045,217 @@
         {
           "name": "protect_customer_data",
           "kind": "AsyncFunctionDef",
-          "line": 91
+          "line": 93
         },
         {
           "name": "LoginRequest",
           "kind": "ClassDef",
-          "line": 117
+          "line": 119
         },
         {
           "name": "WatchlistItemRequest",
           "kind": "ClassDef",
-          "line": 122
+          "line": 124
         },
         {
           "name": "load_csv",
           "kind": "FunctionDef",
-          "line": 134
+          "line": 136
         },
         {
           "name": "get_engine",
           "kind": "FunctionDef",
-          "line": 142
+          "line": 144
         },
         {
           "name": "get_market_watch",
           "kind": "FunctionDef",
-          "line": 154
+          "line": 156
         },
         {
           "name": "start_market_watch_collector",
           "kind": "AsyncFunctionDef",
-          "line": 198
+          "line": 200
         },
         {
           "name": "stop_market_watch_collector",
           "kind": "AsyncFunctionDef",
-          "line": 204
+          "line": 206
         },
         {
           "name": "status",
           "kind": "FunctionDef",
-          "line": 212
+          "line": 214
         },
         {
           "name": "synthetic_demo_result",
           "kind": "FunctionDef",
-          "line": 217
+          "line": 219
         },
         {
           "name": "auth_status",
           "kind": "FunctionDef",
-          "line": 235
+          "line": 237
         },
         {
           "name": "auth_login",
           "kind": "FunctionDef",
-          "line": 244
+          "line": 246
         },
         {
           "name": "auth_logout",
           "kind": "FunctionDef",
-          "line": 271
+          "line": 274
         },
         {
           "name": "customer_dashboard",
           "kind": "FunctionDef",
-          "line": 278
+          "line": 281
         },
         {
           "name": "strategy_governance",
           "kind": "FunctionDef",
-          "line": 302
+          "line": 305
         },
         {
           "name": "walk_forward_input_readiness",
           "kind": "FunctionDef",
-          "line": 313
+          "line": 316
         },
         {
           "name": "investment_policy_statement",
           "kind": "FunctionDef",
-          "line": 319
+          "line": 322
         },
         {
           "name": "external_sources_status",
           "kind": "FunctionDef",
-          "line": 325
+          "line": 328
         },
         {
           "name": "data_assets_health",
           "kind": "FunctionDef",
-          "line": 333
+          "line": 336
         },
         {
           "name": "runtime_automation",
           "kind": "FunctionDef",
-          "line": 339
+          "line": 342
         },
         {
           "name": "simulation_dashboard",
           "kind": "FunctionDef",
-          "line": 345
+          "line": 348
         },
         {
           "name": "backtest_compare",
           "kind": "FunctionDef",
-          "line": 354
+          "line": 357
         },
         {
           "name": "backtest_compare_nav_curve",
           "kind": "FunctionDef",
-          "line": 363
+          "line": 366
         },
         {
           "name": "market_watch_lists",
           "kind": "FunctionDef",
-          "line": 376
+          "line": 379
         },
         {
           "name": "market_watch_quotes",
           "kind": "FunctionDef",
-          "line": 382
+          "line": 385
         },
         {
           "name": "market_watch_refresh",
           "kind": "FunctionDef",
-          "line": 388
+          "line": 391
         },
         {
           "name": "market_watch_add_item",
           "kind": "FunctionDef",
-          "line": 398
+          "line": 401
         },
         {
           "name": "market_watch_disable_item",
           "kind": "FunctionDef",
-          "line": 419
+          "line": 422
         },
         {
           "name": "summary",
           "kind": "FunctionDef",
-          "line": 432
+          "line": 435
         },
         {
           "name": "holdings",
           "kind": "FunctionDef",
-          "line": 437
+          "line": 440
         },
         {
           "name": "snapshots",
           "kind": "FunctionDef",
-          "line": 443
+          "line": 446
         },
         {
           "name": "returns_metrics",
           "kind": "FunctionDef",
-          "line": 452
+          "line": 455
         },
         {
           "name": "trade_analysis",
           "kind": "FunctionDef",
-          "line": 457
+          "line": 460
         },
         {
           "name": "companies",
           "kind": "FunctionDef",
-          "line": 462
+          "line": 465
         },
         {
           "name": "events",
           "kind": "FunctionDef",
-          "line": 485
+          "line": 488
         },
         {
           "name": "investment_events",
           "kind": "FunctionDef",
-          "line": 495
+          "line": 498
         },
         {
           "name": "investment_event_detail",
           "kind": "FunctionDef",
-          "line": 514
+          "line": 517
         },
         {
           "name": "research_institutions",
           "kind": "FunctionDef",
-          "line": 523
+          "line": 526
         },
         {
           "name": "research_reports",
           "kind": "FunctionDef",
-          "line": 530
+          "line": 533
         },
         {
           "name": "chain",
           "kind": "FunctionDef",
-          "line": 544
+          "line": 547
         },
         {
           "name": "positions",
           "kind": "FunctionDef",
-          "line": 548
+          "line": 551
         },
         {
           "name": "synthetic_demo_dashboard",
           "kind": "FunctionDef",
-          "line": 556
+          "line": 559
         },
         {
           "name": "dashboard",
           "kind": "FunctionDef",
-          "line": 564
+          "line": 567
         }
       ],
       "dependencies": {
@@ -1209,6 +1266,7 @@
           "api.demo_service",
           "api.simulation_service",
           "data_provider.external_intelligence",
+          "foundf",
           "foundf_db.event_store",
           "foundf_db.health",
           "foundf_db.market_watch",
@@ -1238,13 +1296,13 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 150,
-        "num_statements": 289,
-        "percent_covered": 51.90311418685121,
+        "covered_lines": 152,
+        "num_statements": 291,
+        "percent_covered": 52.233676975945016,
         "percent_covered_display": "52",
         "missing_lines": 139,
         "excluded_lines": 0,
-        "percent_statements_covered": 51.90311418685121,
+        "percent_statements_covered": 52.233676975945016,
         "percent_statements_covered_display": "52"
       },
       "known_defects": [
@@ -1254,19 +1312,18 @@
       "security_boundary": "Public read-only projection; authentication required when enabled; no order routing",
       "numerical_correctness": {
         "status": "KNOWN_DEFECT",
-        "evidence": [
-          "FastAPI on_event lifecycle hooks are deprecated; migration to lifespan remains open."
-        ]
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Resolve or explicitly version the documented defect while preserving legacy reproducibility.",
       "verification_status": "VERIFIED",
       "source_metrics": {
-        "lines": 568,
+        "lines": 571,
         "long_module": true,
         "exception_suspects": [],
         "global_mutable_assignments": [
-          82,
-          141
+          84,
+          143
         ],
         "numeric_literals": 63
       }
@@ -1307,7 +1364,8 @@
       "security_boundary": "Public read-only projection; authentication required when enabled; no order routing",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -1335,7 +1393,8 @@
       "security_boundary": "Public read-only projection; authentication required when enabled; no order routing",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -1360,7 +1419,8 @@
       "security_boundary": "Public read-only projection; authentication required when enabled; no order routing",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -1430,21 +1490,25 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 256,
+        "covered_lines": 306,
         "num_statements": 355,
-        "percent_covered": 72.11267605633803,
-        "percent_covered_display": "72",
-        "missing_lines": 99,
+        "percent_covered": 86.19718309859155,
+        "percent_covered_display": "86",
+        "missing_lines": 49,
         "excluded_lines": 5,
-        "percent_statements_covered": 72.11267605633803,
-        "percent_statements_covered_display": "72"
+        "percent_statements_covered": 86.19718309859155,
+        "percent_statements_covered_display": "86"
       },
       "known_defects": [],
       "technical_debt": [],
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_walk_forward.py",
+          "tests/test_research_protocol.py"
+        ]
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -1538,8 +1602,10 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "KNOWN_DEFECT",
-        "evidence": [
-          "Runner preserves the legacy unaligned beta behavior for historical compatibility."
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_walk_forward.py",
+          "tests/test_research_protocol.py"
         ]
       },
       "recommended_action": "Resolve or explicitly version the documented defect while preserving legacy reproducibility.",
@@ -1550,6 +1616,361 @@
         "exception_suspects": [],
         "global_mutable_assignments": [],
         "numeric_literals": 20
+      }
+    },
+    {
+      "file_path": "benchmarks/README.md",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [],
+      "dependencies": {
+        "internal": [],
+        "external": []
+      },
+      "test_coverage": null,
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "NOT_APPLICABLE",
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_benchmark_adapter.py",
+          "tests/test_research_protocol.py"
+        ]
+      },
+      "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
+      "verification_status": "NOT_APPLICABLE",
+      "source_metrics": {
+        "lines": 0,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": []
+      }
+    },
+    {
+      "file_path": "benchmarks/constraints.txt",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [],
+      "dependencies": {
+        "internal": [],
+        "external": []
+      },
+      "test_coverage": null,
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "NOT_APPLICABLE",
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_benchmark_adapter.py",
+          "tests/test_research_protocol.py"
+        ]
+      },
+      "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
+      "verification_status": "UNVERIFIED",
+      "source_metrics": {
+        "lines": 0,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": []
+      }
+    },
+    {
+      "file_path": "benchmarks/external_engines.py",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [
+        {
+          "name": "run_vectorbt",
+          "kind": "FunctionDef",
+          "line": 39
+        },
+        {
+          "name": "run_backtesting_py",
+          "kind": "FunctionDef",
+          "line": 84
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          ".foundf_adapter"
+        ],
+        "external": [
+          "__future__",
+          "backtesting",
+          "numpy",
+          "pandas",
+          "vectorbt",
+          "warnings"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 57,
+        "num_statements": 64,
+        "percent_covered": 89.0625,
+        "percent_covered_display": "89",
+        "missing_lines": 7,
+        "excluded_lines": 2,
+        "percent_statements_covered": 89.0625,
+        "percent_statements_covered_display": "89"
+      },
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_benchmark_adapter.py",
+          "tests/test_research_protocol.py"
+        ]
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
+      "source_metrics": {
+        "lines": 162,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 38
+      }
+    },
+    {
+      "file_path": "benchmarks/foundf_adapter.py",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [
+        {
+          "name": "AdapterResult",
+          "kind": "ClassDef",
+          "line": 15
+        },
+        {
+          "name": "run_backtest",
+          "kind": "FunctionDef",
+          "line": 48
+        },
+        {
+          "name": "buy_and_hold",
+          "kind": "FunctionDef",
+          "line": 127
+        },
+        {
+          "name": "moving_average_crossover",
+          "kind": "FunctionDef",
+          "line": 135
+        },
+        {
+          "name": "monthly_equal_weight",
+          "kind": "FunctionDef",
+          "line": 149
+        },
+        {
+          "name": "multifactor_weights",
+          "kind": "FunctionDef",
+          "line": 158
+        },
+        {
+          "name": "walk_forward_monthly",
+          "kind": "FunctionDef",
+          "line": 195
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          "quant_strategy"
+        ],
+        "external": [
+          "__future__",
+          "dataclasses",
+          "numpy",
+          "pandas",
+          "typing"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 132,
+        "num_statements": 145,
+        "percent_covered": 91.03448275862068,
+        "percent_covered_display": "91",
+        "missing_lines": 13,
+        "excluded_lines": 0,
+        "percent_statements_covered": 91.03448275862068,
+        "percent_statements_covered_display": "91"
+      },
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_benchmark_adapter.py",
+          "tests/test_research_protocol.py"
+        ]
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
+      "source_metrics": {
+        "lines": 198,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 69
+      }
+    },
+    {
+      "file_path": "benchmarks/run_benchmark.py",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [
+        {
+          "name": "synthetic_prices",
+          "kind": "FunctionDef",
+          "line": 49
+        },
+        {
+          "name": "scenario_weights",
+          "kind": "FunctionDef",
+          "line": 67
+        },
+        {
+          "name": "measure",
+          "kind": "FunctionDef",
+          "line": 90
+        },
+        {
+          "name": "run_scenario",
+          "kind": "FunctionDef",
+          "line": 149
+        },
+        {
+          "name": "run_benchmark",
+          "kind": "FunctionDef",
+          "line": 216
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 331
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          ".external_engines",
+          ".foundf_adapter",
+          ".walk_forward"
+        ],
+        "external": [
+          "__future__",
+          "argparse",
+          "datetime",
+          "hashlib",
+          "json",
+          "numpy",
+          "os",
+          "pandas",
+          "pathlib",
+          "platform",
+          "psutil",
+          "resource",
+          "sys",
+          "time",
+          "typing"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 50,
+        "num_statements": 179,
+        "percent_covered": 27.932960893854748,
+        "percent_covered_display": "28",
+        "missing_lines": 129,
+        "excluded_lines": 2,
+        "percent_statements_covered": 27.932960893854748,
+        "percent_statements_covered_display": "28"
+      },
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_benchmark_adapter.py",
+          "tests/test_research_protocol.py"
+        ]
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
+      "source_metrics": {
+        "lines": 358,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [
+          41
+        ],
+        "numeric_literals": 56
+      }
+    },
+    {
+      "file_path": "benchmarks/walk_forward.py",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [
+        {
+          "name": "qlib_rolling_segments",
+          "kind": "FunctionDef",
+          "line": 23
+        },
+        {
+          "name": "run_walk_forward",
+          "kind": "FunctionDef",
+          "line": 61
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          "backtest_engine.v2",
+          "backtest_engine.v2.runner",
+          "foundf_db"
+        ],
+        "external": [
+          "__future__",
+          "json",
+          "pandas",
+          "pathlib",
+          "qlib",
+          "qlib.workflow.task.gen",
+          "tempfile",
+          "typing"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 50,
+        "num_statements": 50,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_benchmark_adapter.py",
+          "tests/test_research_protocol.py"
+        ]
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
+      "source_metrics": {
+        "lines": 153,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 22
       }
     },
     {
@@ -1566,7 +1987,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -1591,7 +2013,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -1616,7 +2039,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -1641,7 +2065,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -1666,7 +2091,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -1691,7 +2117,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -1716,7 +2143,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -1741,7 +2169,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -1791,7 +2220,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -1830,7 +2260,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -1909,7 +2340,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -2002,7 +2434,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -2039,7 +2472,8 @@
       "security_boundary": "External network boundary; credentials are operator-supplied and optional",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -2096,7 +2530,8 @@
       "security_boundary": "External network boundary; credentials are operator-supplied and optional",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -2148,7 +2583,8 @@
       "security_boundary": "External network boundary; credentials are operator-supplied and optional",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -2200,7 +2636,8 @@
       "security_boundary": "External network boundary; credentials are operator-supplied and optional",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -2253,7 +2690,8 @@
       "security_boundary": "External network boundary; credentials are operator-supplied and optional",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -2312,7 +2750,8 @@
       "security_boundary": "External network boundary; credentials are operator-supplied and optional",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -2369,7 +2808,8 @@
       "security_boundary": "External network boundary; credentials are operator-supplied and optional",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -2428,7 +2868,8 @@
       "security_boundary": "External network boundary; credentials are operator-supplied and optional",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -2485,7 +2926,8 @@
       "security_boundary": "External network boundary; credentials are operator-supplied and optional",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -2554,7 +2996,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -2619,8 +3062,9 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "KNOWN_DEFECT",
-        "evidence": [
-          "FUTURE_GRACE_DAYS is declared but not used by the current future-date check."
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_data_validation.py"
         ]
       },
       "recommended_action": "Resolve or explicitly version the documented defect while preserving legacy reproducibility.",
@@ -2683,7 +3127,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -2744,7 +3189,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -2852,7 +3298,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -2895,7 +3342,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -2969,7 +3417,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3011,7 +3460,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3085,7 +3535,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3181,7 +3632,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3248,7 +3700,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3314,7 +3767,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3340,7 +3794,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review unclassified file type and reject unexpected binary artifacts.",
       "verification_status": "UNVERIFIED",
@@ -3365,7 +3820,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -3437,7 +3893,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3487,7 +3944,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3561,7 +4019,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3589,7 +4048,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -3718,7 +4178,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3756,18 +4217,18 @@
       ],
       "dependencies": {
         "internal": [
+          "execution_quality",
           "foundf_db.runtime_scheduler",
           "foundf_db.warehouse",
-          "quant_strategy.daily_candidates"
+          "quant_strategy.daily_candidates",
+          "sim_state"
         ],
         "external": [
           "__future__",
           "datetime",
           "duckdb",
-          "execution_quality",
           "json",
           "pathlib",
-          "sim_state",
           "sys"
         ]
       },
@@ -3777,7 +4238,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3847,7 +4309,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3891,7 +4354,9 @@
       ],
       "dependencies": {
         "internal": [
-          "data_provider.providers.eastmoney_provider"
+          "data_provider.providers.eastmoney_provider",
+          "place_sim_order",
+          "sim_rebalance"
         ],
         "external": [
           "__future__",
@@ -3899,8 +4364,6 @@
           "datetime",
           "json",
           "pathlib",
-          "place_sim_order",
-          "sim_rebalance",
           "sys",
           "time"
         ]
@@ -3911,7 +4374,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -3950,7 +4414,8 @@
       "dependencies": {
         "internal": [
           "foundf_db.runtime_scheduler",
-          "foundf_db.warehouse"
+          "foundf_db.warehouse",
+          "sim_state"
         ],
         "external": [
           "__future__",
@@ -3961,7 +4426,6 @@
           "json",
           "pathlib",
           "re",
-          "sim_state",
           "sys"
         ]
       },
@@ -3971,7 +4435,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4029,7 +4494,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4158,7 +4624,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4186,7 +4653,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -4211,7 +4679,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -4236,7 +4705,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -4261,7 +4731,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -4294,13 +4765,13 @@
       ],
       "dependencies": {
         "internal": [
+          "capture_ths_sim",
           "investment_agent.failure_feedback",
           "phone_client"
         ],
         "external": [
           "__future__",
           "argparse",
-          "capture_ths_sim",
           "datetime",
           "json",
           "pathlib",
@@ -4316,7 +4787,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4353,7 +4825,10 @@
         }
       ],
       "dependencies": {
-        "internal": [],
+        "internal": [
+          "scrape_ths_feed",
+          "sim_state"
+        ],
         "external": [
           "__future__",
           "datetime",
@@ -4361,8 +4836,6 @@
           "json",
           "pathlib",
           "re",
-          "scrape_ths_feed",
-          "sim_state",
           "sys"
         ]
       },
@@ -4372,7 +4845,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4405,15 +4879,16 @@
         }
       ],
       "dependencies": {
-        "internal": [],
+        "internal": [
+          "capture_ths_sim",
+          "phone_client"
+        ],
         "external": [
           "__future__",
           "argparse",
-          "capture_ths_sim",
           "datetime",
           "json",
           "pathlib",
-          "phone_client",
           "re",
           "subprocess",
           "sys",
@@ -4427,7 +4902,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4470,7 +4946,10 @@
         }
       ],
       "dependencies": {
-        "internal": [],
+        "internal": [
+          "place_sim_order",
+          "sim_state"
+        ],
         "external": [
           "__future__",
           "argparse",
@@ -4480,8 +4959,6 @@
           "math",
           "os",
           "pathlib",
-          "place_sim_order",
-          "sim_state",
           "sys"
         ]
       },
@@ -4491,7 +4968,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4563,7 +5041,8 @@
       "security_boundary": "Simulation-only external device boundary; no real-account capability",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4634,7 +5113,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4703,7 +5183,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4790,7 +5271,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4840,7 +5322,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4866,7 +5349,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review unclassified file type and reject unexpected binary artifacts.",
       "verification_status": "UNVERIFIED",
@@ -4926,7 +5410,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -4952,10 +5437,37 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
+      "source_metrics": {
+        "lines": 0,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": []
+      }
+    },
+    {
+      "file_path": "docs/API_REFERENCE.md",
+      "module_responsibility": "Project documentation and reviewed public evidence",
+      "public_api": [],
+      "dependencies": {
+        "internal": [],
+        "external": []
+      },
+      "test_coverage": null,
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "NOT_APPLICABLE",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
+      "verification_status": "NOT_APPLICABLE",
       "source_metrics": {
         "lines": 0,
         "long_module": false,
@@ -4977,7 +5489,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -5002,7 +5515,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -5027,7 +5541,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -5052,7 +5567,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -5077,7 +5593,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -5102,7 +5619,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -5127,7 +5645,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -5152,7 +5671,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -5177,7 +5697,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "NOT_APPLICABLE",
@@ -5186,6 +5707,68 @@
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": []
+      }
+    },
+    {
+      "file_path": "examples/minimal_research.ipynb",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [],
+      "dependencies": {
+        "internal": [],
+        "external": []
+      },
+      "test_coverage": null,
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "NOT_APPLICABLE",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Review unclassified file type and reject unexpected binary artifacts.",
+      "verification_status": "UNVERIFIED",
+      "source_metrics": {
+        "lines": 0,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": []
+      }
+    },
+    {
+      "file_path": "examples/minimal_research.py",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [],
+      "dependencies": {
+        "internal": [
+          "foundf"
+        ],
+        "external": [
+          "json"
+        ]
+      },
+      "test_coverage": null,
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "UNVERIFIED",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add focused real tests or record why verification is not applicable.",
+      "verification_status": "UNVERIFIED",
+      "source_metrics": {
+        "lines": 27,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [
+          14,
+          16,
+          17,
+          19
+        ],
+        "numeric_literals": 20
       }
     },
     {
@@ -5306,9 +5889,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "KNOWN_DEFECT",
-        "evidence": [
-          "Several fundamental-looking factors are price/volume proxies, not accounting fundamentals."
-        ]
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Resolve or explicitly version the documented defect while preserving legacy reproducibility.",
       "verification_status": "VERIFIED",
@@ -5322,6 +5904,241 @@
           43
         ],
         "numeric_literals": 131
+      }
+    },
+    {
+      "file_path": "foundf/__init__.py",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [],
+      "dependencies": {
+        "internal": [
+          ".metrics",
+          "portfolio_manager.portfolio_performance"
+        ],
+        "external": []
+      },
+      "test_coverage": {
+        "covered_lines": 4,
+        "num_statements": 4,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
+      "source_metrics": {
+        "lines": 37,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [
+          22
+        ],
+        "numeric_literals": 0
+      }
+    },
+    {
+      "file_path": "foundf/metrics.py",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [
+        {
+          "name": "simple_returns",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "annualized_volatility",
+          "kind": "FunctionDef",
+          "line": 33
+        },
+        {
+          "name": "annualized_sharpe",
+          "kind": "FunctionDef",
+          "line": 44
+        },
+        {
+          "name": "annualized_sortino",
+          "kind": "FunctionDef",
+          "line": 60
+        },
+        {
+          "name": "maximum_drawdown_from_nav",
+          "kind": "FunctionDef",
+          "line": 84
+        },
+        {
+          "name": "cagr",
+          "kind": "FunctionDef",
+          "line": 90
+        },
+        {
+          "name": "information_coefficient",
+          "kind": "FunctionDef",
+          "line": 98
+        },
+        {
+          "name": "transaction_cost",
+          "kind": "FunctionDef",
+          "line": 118
+        },
+        {
+          "name": "portfolio_turnover",
+          "kind": "FunctionDef",
+          "line": 130
+        },
+        {
+          "name": "capped_weights",
+          "kind": "FunctionDef",
+          "line": 144
+        },
+        {
+          "name": "convert_currency",
+          "kind": "FunctionDef",
+          "line": 161
+        },
+        {
+          "name": "total_return_from_adjusted_prices",
+          "kind": "FunctionDef",
+          "line": 167
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          "backtest_engine.v2",
+          "quant_strategy.kernel"
+        ],
+        "external": [
+          "__future__",
+          "collections.abc",
+          "math",
+          "numpy",
+          "scipy.stats"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 89,
+        "num_statements": 109,
+        "percent_covered": 81.65137614678899,
+        "percent_covered_display": "82",
+        "missing_lines": 20,
+        "excluded_lines": 0,
+        "percent_statements_covered": 81.65137614678899,
+        "percent_statements_covered_display": "82"
+      },
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_metrics_reference.py",
+          "tests/test_metrics_properties.py"
+        ]
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
+      "source_metrics": {
+        "lines": 168,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 62
+      }
+    },
+    {
+      "file_path": "foundf/py.typed",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [],
+      "dependencies": {
+        "internal": [],
+        "external": []
+      },
+      "test_coverage": null,
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "NOT_APPLICABLE",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Review unclassified file type and reject unexpected binary artifacts.",
+      "verification_status": "UNVERIFIED",
+      "source_metrics": {
+        "lines": 0,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": []
+      }
+    },
+    {
+      "file_path": "foundf/validation.py",
+      "module_responsibility": "Project build, metadata, or top-level configuration",
+      "public_api": [
+        {
+          "name": "SplitIndices",
+          "kind": "ClassDef",
+          "line": 12
+        },
+        {
+          "name": "purged_embargoed_split",
+          "kind": "FunctionDef",
+          "line": 17
+        },
+        {
+          "name": "assert_walk_forward_order",
+          "kind": "FunctionDef",
+          "line": 71
+        }
+      ],
+      "dependencies": {
+        "internal": [],
+        "external": [
+          "__future__",
+          "dataclasses",
+          "numpy",
+          "pandas"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 39,
+        "num_statements": 42,
+        "percent_covered": 92.85714285714286,
+        "percent_covered_display": "93",
+        "missing_lines": 3,
+        "excluded_lines": 0,
+        "percent_statements_covered": 92.85714285714286,
+        "percent_statements_covered_display": "93"
+      },
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_research_protocol.py"
+        ]
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
+      "source_metrics": {
+        "lines": 75,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 13
       }
     },
     {
@@ -5358,7 +6175,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -5433,7 +6251,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -5488,7 +6307,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -5543,7 +6363,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -5596,7 +6417,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -5650,7 +6472,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -5702,7 +6525,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -5759,7 +6583,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -5817,7 +6642,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -5880,7 +6706,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -5935,7 +6762,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -5992,7 +6820,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -6078,7 +6907,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -6117,7 +6947,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -6187,7 +7018,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -6241,7 +7073,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -6336,7 +7169,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -6375,7 +7209,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -6424,7 +7259,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -6486,7 +7322,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -6541,7 +7378,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -6599,7 +7437,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -6651,7 +7490,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -6725,7 +7565,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -6784,7 +7625,8 @@
       "security_boundary": "Local persistence boundary; writes require explicit paths and writer locks",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -6821,7 +7663,11 @@
       "security_boundary": "Synthetic isolated data only; no production database or account access",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_smoke_demo.py",
+          "tests/test_demo_hash_integrity.py"
+        ]
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -6871,7 +7717,11 @@
       "security_boundary": "Synthetic isolated data only; no production database or account access",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_smoke_demo.py",
+          "tests/test_demo_hash_integrity.py"
+        ]
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -6930,32 +7780,36 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 117,
-        "num_statements": 129,
-        "percent_covered": 90.69767441860465,
-        "percent_covered_display": "91",
-        "missing_lines": 12,
+        "covered_lines": 133,
+        "num_statements": 147,
+        "percent_covered": 90.47619047619048,
+        "percent_covered_display": "90",
+        "missing_lines": 14,
         "excluded_lines": 0,
-        "percent_statements_covered": 90.69767441860465,
-        "percent_statements_covered_display": "91"
+        "percent_statements_covered": 90.47619047619048,
+        "percent_statements_covered_display": "90"
       },
       "known_defects": [],
       "technical_debt": [],
       "security_boundary": "Synthetic isolated data only; no production database or account access",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_smoke_demo.py",
+          "tests/test_demo_hash_integrity.py"
+        ]
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
       "source_metrics": {
-        "lines": 312,
+        "lines": 340,
         "long_module": false,
         "exception_suspects": [
           53
         ],
         "global_mutable_assignments": [],
-        "numeric_literals": 40
+        "numeric_literals": 43
       }
     },
     {
@@ -7001,8 +7855,10 @@
       "security_boundary": "Synthetic isolated data only; no production database or account access",
       "numerical_correctness": {
         "status": "KNOWN_DEFECT",
-        "evidence": [
-          "Synthetic weekday sessions and declared total-return semantics are not real exchange or corporate-action evidence."
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_smoke_demo.py",
+          "tests/test_demo_hash_integrity.py"
         ]
       },
       "recommended_action": "Resolve or explicitly version the documented defect while preserving legacy reproducibility.",
@@ -7054,7 +7910,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -7109,7 +7966,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -7159,7 +8017,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -7209,7 +8068,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -7274,7 +8134,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -7342,7 +8203,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -7388,7 +8250,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -7453,7 +8316,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -7500,7 +8364,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -7553,7 +8418,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -7606,7 +8472,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -7670,7 +8537,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -7718,7 +8586,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -7779,7 +8648,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -7831,7 +8701,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -7984,7 +8855,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -8041,7 +8913,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -8096,7 +8969,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -8153,7 +9027,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -8205,7 +9080,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -8255,7 +9131,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -8321,7 +9198,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -8377,7 +9255,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -8432,7 +9311,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -8485,7 +9365,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -8539,7 +9420,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -8608,7 +9490,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -8667,7 +9550,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -8727,7 +9611,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -8785,7 +9670,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -8846,9 +9732,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "KNOWN_DEFECT",
-        "evidence": [
-          "Annualization uses observation counts rather than explicit calendar-duration and short-history gates."
-        ]
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Resolve or explicitly version the documented defect while preserving legacy reproducibility.",
       "verification_status": "VERIFIED",
@@ -8909,7 +9794,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -8962,7 +9848,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9014,7 +9901,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9069,7 +9957,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -9132,7 +10021,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9184,7 +10074,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9245,7 +10136,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9307,7 +10199,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -9356,7 +10249,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9405,7 +10299,8 @@
       "security_boundary": "Local proxy boundary; no embedded credentials or private endpoints",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9444,7 +10339,8 @@
       "security_boundary": "Local proxy boundary; no embedded credentials or private endpoints",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9491,7 +10387,8 @@
       "security_boundary": "Local proxy boundary; no embedded credentials or private endpoints",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9544,7 +10441,8 @@
       "security_boundary": "Local proxy boundary; no embedded credentials or private endpoints",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9598,7 +10496,8 @@
       "security_boundary": "Local proxy boundary; no embedded credentials or private endpoints",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9643,7 +10542,8 @@
       "security_boundary": "Local proxy boundary; no embedded credentials or private endpoints",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9703,7 +10603,8 @@
       "security_boundary": "Local proxy boundary; no embedded credentials or private endpoints",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9757,7 +10658,8 @@
       "security_boundary": "Local proxy boundary; no embedded credentials or private endpoints",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -9783,7 +10685,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -9808,7 +10711,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -9833,7 +10737,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -9891,7 +10796,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -9988,7 +10894,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -10057,14 +10964,14 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 217,
+        "covered_lines": 222,
         "num_statements": 274,
-        "percent_covered": 79.1970802919708,
-        "percent_covered_display": "79",
-        "missing_lines": 57,
+        "percent_covered": 81.02189781021897,
+        "percent_covered_display": "81",
+        "missing_lines": 52,
         "excluded_lines": 0,
-        "percent_statements_covered": 79.1970802919708,
-        "percent_statements_covered_display": "79"
+        "percent_statements_covered": 81.02189781021897,
+        "percent_statements_covered_display": "81"
       },
       "known_defects": [
         "Legacy score_symbol/_risk_score path still uses unaligned beta; aligned successor helper is not wired into that path."
@@ -10073,8 +10980,10 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "KNOWN_DEFECT",
-        "evidence": [
-          "Legacy score_symbol/_risk_score path still uses unaligned beta; aligned successor helper is not wired into that path."
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_factor_kernel.py",
+          "tests/test_metrics_reference.py"
         ]
       },
       "recommended_action": "Resolve or explicitly version the documented defect while preserving legacy reproducibility.",
@@ -10084,7 +10993,7 @@
         "long_module": true,
         "exception_suspects": [],
         "global_mutable_assignments": [],
-        "numeric_literals": 231
+        "numeric_literals": 232
       }
     },
     {
@@ -10101,7 +11010,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -10126,7 +11036,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -10151,7 +11062,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "NOT_APPLICABLE",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Review with the owning module and add meaningful verification before release-critical changes.",
       "verification_status": "UNVERIFIED",
@@ -10212,7 +11124,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -10251,7 +11164,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -10299,7 +11213,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -10364,7 +11279,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -10417,7 +11333,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -10466,7 +11383,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -10515,7 +11433,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -10574,7 +11493,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -10596,12 +11516,12 @@
         {
           "name": "audit_tree",
           "kind": "FunctionDef",
-          "line": 247
+          "line": 254
         },
         {
           "name": "main",
           "kind": "FunctionDef",
-          "line": 347
+          "line": 357
         }
       ],
       "dependencies": {
@@ -10619,18 +11539,28 @@
           "typing"
         ]
       },
-      "test_coverage": null,
+      "test_coverage": {
+        "covered_lines": 150,
+        "num_statements": 182,
+        "percent_covered": 82.41758241758242,
+        "percent_covered_display": "82",
+        "missing_lines": 32,
+        "excluded_lines": 0,
+        "percent_statements_covered": 82.41758241758242,
+        "percent_statements_covered_display": "82"
+      },
       "known_defects": [],
       "technical_debt": [],
       "security_boundary": "Public-export and diagnostic boundary; secret redaction and positive allowlists",
       "numerical_correctness": {
-        "status": "UNVERIFIED",
-        "evidence": []
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
       },
-      "recommended_action": "Add focused real tests or record why verification is not applicable.",
-      "verification_status": "UNVERIFIED",
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
       "source_metrics": {
-        "lines": 365,
+        "lines": 376,
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": [
@@ -10641,10 +11571,11 @@
           19,
           51,
           61,
-          87,
-          100
+          84,
+          97,
+          107
         ],
-        "numeric_literals": 28
+        "numeric_literals": 29
       }
     },
     {
@@ -10654,17 +11585,17 @@
         {
           "name": "scan_files",
           "kind": "FunctionDef",
-          "line": 38
+          "line": 39
         },
         {
           "name": "candidate_files",
           "kind": "FunctionDef",
-          "line": 97
+          "line": 99
         },
         {
           "name": "main",
           "kind": "FunctionDef",
-          "line": 106
+          "line": 108
         }
       ],
       "dependencies": {
@@ -10680,30 +11611,32 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 59,
-        "num_statements": 88,
-        "percent_covered": 67.04545454545455,
-        "percent_covered_display": "67",
-        "missing_lines": 29,
+        "covered_lines": 65,
+        "num_statements": 89,
+        "percent_covered": 73.03370786516854,
+        "percent_covered_display": "73",
+        "missing_lines": 24,
         "excluded_lines": 0,
-        "percent_statements_covered": 67.04545454545455,
-        "percent_statements_covered_display": "67"
+        "percent_statements_covered": 73.03370786516854,
+        "percent_statements_covered_display": "73"
       },
       "known_defects": [],
       "technical_debt": [],
       "security_boundary": "Public-export and diagnostic boundary; secret redaction and positive allowlists",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": [
+          "tests/test_public_snapshot_policy.py"
+        ]
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
       "source_metrics": {
-        "lines": 122,
+        "lines": 124,
         "long_module": false,
         "exception_suspects": [
-          67,
-          83
+          85
         ],
         "global_mutable_assignments": [
           13
@@ -10738,16 +11671,26 @@
           "typing"
         ]
       },
-      "test_coverage": null,
+      "test_coverage": {
+        "covered_lines": 34,
+        "num_statements": 49,
+        "percent_covered": 69.38775510204081,
+        "percent_covered_display": "69",
+        "missing_lines": 15,
+        "excluded_lines": 0,
+        "percent_statements_covered": 69.38775510204081,
+        "percent_statements_covered_display": "69"
+      },
       "known_defects": [],
       "technical_debt": [],
       "security_boundary": "Public-export and diagnostic boundary; secret redaction and positive allowlists",
       "numerical_correctness": {
-        "status": "UNVERIFIED",
-        "evidence": []
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
       },
-      "recommended_action": "Add focused real tests or record why verification is not applicable.",
-      "verification_status": "UNVERIFIED",
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
       "source_metrics": {
         "lines": 85,
         "long_module": false,
@@ -10777,11 +11720,12 @@
         }
       ],
       "dependencies": {
-        "internal": [],
+        "internal": [
+          "check_public_snapshot"
+        ],
         "external": [
           "__future__",
           "argparse",
-          "check_public_snapshot",
           "hashlib",
           "json",
           "pathlib",
@@ -10789,18 +11733,15 @@
         ]
       },
       "test_coverage": null,
-      "known_defects": [
-        "Missing source files are reported but are not yet fatal for required-release-file verification."
-      ],
+      "known_defects": [],
       "technical_debt": [],
       "security_boundary": "Public-export and diagnostic boundary; secret redaction and positive allowlists",
       "numerical_correctness": {
-        "status": "KNOWN_DEFECT",
-        "evidence": [
-          "Missing source files are reported but are not yet fatal for required-release-file verification."
-        ]
+        "status": "UNVERIFIED",
+        "evidence": [],
+        "independent_tests": []
       },
-      "recommended_action": "Resolve or explicitly version the documented defect while preserving legacy reproducibility.",
+      "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
       "source_metrics": {
         "lines": 73,
@@ -10808,6 +11749,118 @@
         "exception_suspects": [],
         "global_mutable_assignments": [],
         "numeric_literals": 13
+      }
+    },
+    {
+      "file_path": "scripts/generate_sbom.py",
+      "module_responsibility": "Public verification, export, audit, and deployment tools",
+      "public_api": [
+        {
+          "name": "generate",
+          "kind": "FunctionDef",
+          "line": 12
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 48
+        }
+      ],
+      "dependencies": {
+        "internal": [],
+        "external": [
+          "__future__",
+          "argparse",
+          "datetime",
+          "json",
+          "pathlib",
+          "uuid"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 22,
+        "num_statements": 35,
+        "percent_covered": 62.857142857142854,
+        "percent_covered_display": "63",
+        "missing_lines": 13,
+        "excluded_lines": 0,
+        "percent_statements_covered": 62.857142857142854,
+        "percent_statements_covered_display": "63"
+      },
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public-export and diagnostic boundary; secret redaction and positive allowlists",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
+      "source_metrics": {
+        "lines": 61,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 7
+      }
+    },
+    {
+      "file_path": "scripts/release_provenance.py",
+      "module_responsibility": "Public verification, export, audit, and deployment tools",
+      "public_api": [
+        {
+          "name": "generate",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 69
+        }
+      ],
+      "dependencies": {
+        "internal": [],
+        "external": [
+          "__future__",
+          "argparse",
+          "datetime",
+          "hashlib",
+          "json",
+          "os",
+          "pathlib",
+          "platform",
+          "subprocess",
+          "sys"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 30,
+        "num_statements": 48,
+        "percent_covered": 62.5,
+        "percent_covered_display": "62",
+        "missing_lines": 18,
+        "excluded_lines": 0,
+        "percent_statements_covered": 62.5,
+        "percent_statements_covered_display": "62"
+      },
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public-export and diagnostic boundary; secret redaction and positive allowlists",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
+      "source_metrics": {
+        "lines": 88,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 16
       }
     },
     {
@@ -10836,22 +11889,90 @@
           "urllib.request"
         ]
       },
-      "test_coverage": null,
+      "test_coverage": {
+        "covered_lines": 33,
+        "num_statements": 36,
+        "percent_covered": 91.66666666666667,
+        "percent_covered_display": "92",
+        "missing_lines": 3,
+        "excluded_lines": 0,
+        "percent_statements_covered": 91.66666666666667,
+        "percent_statements_covered_display": "92"
+      },
       "known_defects": [],
       "technical_debt": [],
       "security_boundary": "Public-export and diagnostic boundary; secret redaction and positive allowlists",
       "numerical_correctness": {
-        "status": "UNVERIFIED",
-        "evidence": []
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
       },
-      "recommended_action": "Add focused real tests or record why verification is not applicable.",
-      "verification_status": "UNVERIFIED",
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
       "source_metrics": {
         "lines": 59,
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": [],
         "numeric_literals": 16
+      }
+    },
+    {
+      "file_path": "scripts/verify_public_export.py",
+      "module_responsibility": "Public verification, export, audit, and deployment tools",
+      "public_api": [
+        {
+          "name": "verify_export",
+          "kind": "FunctionDef",
+          "line": 31
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "line": 66
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          "check_public_snapshot",
+          "scripts.check_public_snapshot"
+        ],
+        "external": [
+          "__future__",
+          "argparse",
+          "datetime",
+          "hashlib",
+          "json",
+          "pathlib",
+          "subprocess"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 22,
+        "num_statements": 38,
+        "percent_covered": 57.89473684210526,
+        "percent_covered_display": "58",
+        "missing_lines": 16,
+        "excluded_lines": 0,
+        "percent_statements_covered": 57.89473684210526,
+        "percent_statements_covered_display": "58"
+      },
+      "known_defects": [],
+      "technical_debt": [],
+      "security_boundary": "Public-export and diagnostic boundary; secret redaction and positive allowlists",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "VERIFIED",
+      "source_metrics": {
+        "lines": 83,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 8
       }
     },
     {
@@ -10897,7 +12018,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -10954,7 +12076,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -10995,7 +12118,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -11059,7 +12183,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -11132,7 +12257,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -11186,7 +12312,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -11255,7 +12382,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -11302,7 +12430,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "VERIFIED",
@@ -11323,52 +12452,57 @@
         {
           "name": "manager",
           "kind": "FunctionDef",
-          "line": 11
+          "line": 13
         },
         {
           "name": "test_password_hash_is_salted_and_verifiable",
           "kind": "FunctionDef",
-          "line": 21
+          "line": 23
         },
         {
           "name": "test_signed_session_rejects_tampering_and_expiry",
           "kind": "FunctionDef",
-          "line": 29
+          "line": 31
         },
         {
           "name": "test_repeated_bad_passwords_are_rate_limited",
           "kind": "FunctionDef",
-          "line": 37
+          "line": 39
         },
         {
           "name": "test_malformed_session_tokens_fail_closed_without_exceptions",
           "kind": "FunctionDef",
-          "line": 44
+          "line": 46
         },
         {
           "name": "test_signed_non_object_claims_are_rejected",
           "kind": "FunctionDef",
-          "line": 53
+          "line": 55
         },
         {
           "name": "test_non_ascii_wrong_username_is_invalid_and_rate_limited",
           "kind": "FunctionDef",
-          "line": 62
+          "line": 64
         },
         {
           "name": "test_rate_key_prefers_rightmost_forwarded_for_entry",
           "kind": "FunctionDef",
-          "line": 79
+          "line": 81
         },
         {
           "name": "test_rate_key_falls_back_on_missing_or_invalid_forwarded_for",
           "kind": "FunctionDef",
-          "line": 87
+          "line": 89
         },
         {
           "name": "test_rate_key_gives_independent_rate_buckets_per_client",
           "kind": "FunctionDef",
-          "line": 100
+          "line": 102
+        },
+        {
+          "name": "test_forwarded_header_is_ignored_for_untrusted_direct_clients",
+          "kind": "FunctionDef",
+          "line": 118
         }
       ],
       "dependencies": {
@@ -11380,12 +12514,13 @@
           "base64",
           "hashlib",
           "hmac",
-          "json"
+          "json",
+          "pytest"
         ]
       },
       "test_coverage": {
-        "covered_lines": 65,
-        "num_statements": 65,
+        "covered_lines": 72,
+        "num_statements": 72,
         "percent_covered": 100.0,
         "percent_covered_display": "100",
         "missing_lines": 0,
@@ -11400,12 +12535,13 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
       "source_metrics": {
-        "lines": 113,
+        "lines": 125,
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": [],
@@ -11496,7 +12632,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -11551,7 +12688,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -11590,7 +12728,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -11699,7 +12838,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -11788,7 +12928,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -11859,7 +13000,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -11999,7 +13141,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12076,14 +13219,14 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 139,
+        "covered_lines": 154,
         "num_statements": 156,
-        "percent_covered": 89.1025641025641,
-        "percent_covered_display": "89",
-        "missing_lines": 17,
+        "percent_covered": 98.71794871794872,
+        "percent_covered_display": "99",
+        "missing_lines": 2,
         "excluded_lines": 0,
-        "percent_statements_covered": 89.1025641025641,
-        "percent_statements_covered_display": "89"
+        "percent_statements_covered": 98.71794871794872,
+        "percent_statements_covered_display": "99"
       },
       "known_defects": [],
       "technical_debt": [
@@ -12092,7 +13235,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12182,7 +13326,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12234,7 +13379,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12286,7 +13432,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12409,7 +13556,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12476,7 +13624,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12554,7 +13703,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12632,7 +13782,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12685,7 +13836,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12763,7 +13915,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12827,7 +13980,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -12891,7 +14045,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -13015,7 +14170,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -13100,7 +14256,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -13168,7 +14325,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -13189,27 +14347,28 @@
         {
           "name": "test_demo_api_is_not_initialized_by_a_read_request",
           "kind": "FunctionDef",
-          "line": 13
+          "line": 14
         },
         {
           "name": "test_demo_api_and_dashboard_use_real_generated_result",
           "kind": "FunctionDef",
-          "line": 22
+          "line": 23
         },
         {
           "name": "test_demo_api_rejects_wrong_field_shapes",
           "kind": "FunctionDef",
-          "line": 38
+          "line": 39
         },
         {
           "name": "test_demo_api_rejects_non_synthetic_or_unsafe_payload",
           "kind": "FunctionDef",
-          "line": 53
+          "line": 54
         }
       ],
       "dependencies": {
         "internal": [
           "api.main",
+          "foundf",
           "foundf_demo"
         ],
         "external": [
@@ -13219,8 +14378,8 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 45,
-        "num_statements": 45,
+        "covered_lines": 46,
+        "num_statements": 46,
         "percent_covered": 100.0,
         "percent_covered_display": "100",
         "missing_lines": 0,
@@ -13235,16 +14394,110 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
       "source_metrics": {
-        "lines": 65,
+        "lines": 66,
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": [],
         "numeric_literals": 16
+      }
+    },
+    {
+      "file_path": "tests/test_benchmark_adapter.py",
+      "module_responsibility": "Synthetic regression fixtures and behavior verification",
+      "public_api": [
+        {
+          "name": "frame",
+          "kind": "FunctionDef",
+          "line": 15
+        },
+        {
+          "name": "test_buy_hold_executes_at_second_open_with_nonzero_cost",
+          "kind": "FunctionDef",
+          "line": 20
+        },
+        {
+          "name": "test_monthly_equal_weight_starts_with_equal_positions_next_open",
+          "kind": "FunctionDef",
+          "line": 37
+        },
+        {
+          "name": "test_missing_or_invalid_inputs_fail_closed",
+          "kind": "FunctionDef",
+          "line": 51
+        },
+        {
+          "name": "test_multifactor_history_does_not_change_when_future_prices_change",
+          "kind": "FunctionDef",
+          "line": 61
+        },
+        {
+          "name": "test_vectorbt_executes_identical_share_orders_and_costs",
+          "kind": "FunctionDef",
+          "line": 77
+        },
+        {
+          "name": "test_backtesting_py_executes_identical_share_orders_and_costs",
+          "kind": "FunctionDef",
+          "line": 95
+        },
+        {
+          "name": "test_benchmark_rejects_ambiguous_axes_weights_and_execution_inputs",
+          "kind": "FunctionDef",
+          "line": 109
+        },
+        {
+          "name": "test_cross_engine_gap_open_and_moving_average_orders_remain_feasible",
+          "kind": "FunctionDef",
+          "line": 128
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          "benchmarks.external_engines",
+          "benchmarks.foundf_adapter",
+          "benchmarks.run_benchmark"
+        ],
+        "external": [
+          "__future__",
+          "numpy",
+          "pandas",
+          "pytest"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 102,
+        "num_statements": 102,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "known_defects": [],
+      "technical_debt": [
+        "Maintain real assertions and platform compatibility; no production fixtures."
+      ],
+      "security_boundary": "Synthetic temporary fixtures; no external side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "NOT_APPLICABLE",
+      "source_metrics": {
+        "lines": 143,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 101
       }
     },
     {
@@ -13314,7 +14567,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -13324,6 +14578,67 @@
         "exception_suspects": [],
         "global_mutable_assignments": [],
         "numeric_literals": 12
+      }
+    },
+    {
+      "file_path": "tests/test_demo_hash_integrity.py",
+      "module_responsibility": "Synthetic regression fixtures and behavior verification",
+      "public_api": [
+        {
+          "name": "demo_root",
+          "kind": "FunctionDef",
+          "line": 12
+        },
+        {
+          "name": "test_health_detects_evidence_tampering",
+          "kind": "FunctionDef",
+          "line": 18
+        },
+        {
+          "name": "test_health_detects_database_tampering",
+          "kind": "FunctionDef",
+          "line": 29
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          "foundf_demo"
+        ],
+        "external": [
+          "__future__",
+          "duckdb",
+          "json",
+          "pytest"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 28,
+        "num_statements": 28,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "known_defects": [],
+      "technical_debt": [
+        "Maintain real assertions and platform compatibility; no production fixtures."
+      ],
+      "security_boundary": "Synthetic temporary fixtures; no external side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "NOT_APPLICABLE",
+      "source_metrics": {
+        "lines": 38,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 3
       }
     },
     {
@@ -13358,7 +14673,7 @@
         {
           "name": "test_documented_cli_smoke",
           "kind": "FunctionDef",
-          "line": 62
+          "line": 75
         }
       ],
       "dependencies": {
@@ -13373,14 +14688,14 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 54,
-        "num_statements": 54,
-        "percent_covered": 100.0,
-        "percent_covered_display": "100",
-        "missing_lines": 0,
+        "covered_lines": 57,
+        "num_statements": 59,
+        "percent_covered": 96.61016949152543,
+        "percent_covered_display": "97",
+        "missing_lines": 2,
         "excluded_lines": 0,
-        "percent_statements_covered": 100.0,
-        "percent_statements_covered_display": "100"
+        "percent_statements_covered": 96.61016949152543,
+        "percent_statements_covered_display": "97"
       },
       "known_defects": [],
       "technical_debt": [
@@ -13389,16 +14704,17 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
       "source_metrics": {
-        "lines": 75,
+        "lines": 88,
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": [],
-        "numeric_literals": 12
+        "numeric_literals": 10
       }
     },
     {
@@ -13421,17 +14737,27 @@
           "subprocess"
         ]
       },
-      "test_coverage": null,
+      "test_coverage": {
+        "covered_lines": 23,
+        "num_statements": 23,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
       "known_defects": [],
       "technical_debt": [
         "Maintain real assertions and platform compatibility; no production fixtures."
       ],
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
-        "status": "UNVERIFIED",
-        "evidence": []
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
       },
-      "recommended_action": "Add focused real tests or record why verification is not applicable.",
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
       "source_metrics": {
         "lines": 34,
@@ -13478,22 +14804,22 @@
         {
           "name": "test_aligned_beta_rejects_duplicate_or_invalid_prices",
           "kind": "FunctionDef",
-          "line": 83
+          "line": 86
         },
         {
           "name": "test_aligned_beta_requires_shared_history_and_nonzero_variance",
           "kind": "FunctionDef",
-          "line": 94
+          "line": 97
         },
         {
           "name": "InvalidPriceProvider",
           "kind": "ClassDef",
-          "line": 100
+          "line": 103
         },
         {
           "name": "test_stateful_engine_excludes_invalid_symbol",
           "kind": "FunctionDef",
-          "line": 114
+          "line": 117
         }
       ],
       "dependencies": {
@@ -13506,8 +14832,8 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 71,
-        "num_statements": 71,
+        "covered_lines": 73,
+        "num_statements": 73,
         "percent_covered": 100.0,
         "percent_covered_display": "100",
         "missing_lines": 0,
@@ -13522,16 +14848,185 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
       "source_metrics": {
-        "lines": 116,
+        "lines": 119,
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": [],
-        "numeric_literals": 73
+        "numeric_literals": 71
+      }
+    },
+    {
+      "file_path": "tests/test_metrics_properties.py",
+      "module_responsibility": "Synthetic regression fixtures and behavior verification",
+      "public_api": [
+        {
+          "name": "test_nav_metrics_obey_bounds",
+          "kind": "FunctionDef",
+          "line": 31
+        },
+        {
+          "name": "test_turnover_is_zero_for_identical_weights_and_symmetric",
+          "kind": "FunctionDef",
+          "line": 38
+        },
+        {
+          "name": "test_capped_weights_preserve_constraints",
+          "kind": "FunctionDef",
+          "line": 49
+        },
+        {
+          "name": "test_ic_matches_pandas_when_both_series_vary",
+          "kind": "FunctionDef",
+          "line": 62
+        },
+        {
+          "name": "test_beta_matches_manual_ddof_zero_reference",
+          "kind": "FunctionDef",
+          "line": 74
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          "foundf",
+          "quant_strategy.kernel"
+        ],
+        "external": [
+          "__future__",
+          "hypothesis",
+          "numpy",
+          "pandas",
+          "pytest"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 58,
+        "num_statements": 60,
+        "percent_covered": 96.66666666666667,
+        "percent_covered_display": "97",
+        "missing_lines": 2,
+        "excluded_lines": 0,
+        "percent_statements_covered": 96.66666666666667,
+        "percent_statements_covered_display": "97"
+      },
+      "known_defects": [],
+      "technical_debt": [
+        "Maintain real assertions and platform compatibility; no production fixtures."
+      ],
+      "security_boundary": "Synthetic temporary fixtures; no external side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "NOT_APPLICABLE",
+      "source_metrics": {
+        "lines": 86,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 52
+      }
+    },
+    {
+      "file_path": "tests/test_metrics_reference.py",
+      "module_responsibility": "Synthetic regression fixtures and behavior verification",
+      "public_api": [
+        {
+          "name": "test_sharpe_sortino_volatility_and_cagr_match_manual_formulas",
+          "kind": "FunctionDef",
+          "line": 27
+        },
+        {
+          "name": "test_drawdown_ic_nav_cost_turnover_and_fx_match_independent_references",
+          "kind": "FunctionDef",
+          "line": 40
+        },
+        {
+          "name": "test_cash_flow_adjusted_unit_nav_does_not_count_deposit_as_return",
+          "kind": "FunctionDef",
+          "line": 51
+        },
+        {
+          "name": "test_weight_caps_and_cash_identity_match_manual_allocation",
+          "kind": "FunctionDef",
+          "line": 60
+        },
+        {
+          "name": "test_split_adjustment_and_total_return_are_explicit",
+          "kind": "FunctionDef",
+          "line": 68
+        },
+        {
+          "name": "test_aligned_beta_matches_numpy_pandas_and_ddof_zero",
+          "kind": "FunctionDef",
+          "line": 76
+        },
+        {
+          "name": "test_legacy_call_chain_is_unchanged_and_misalignment_changes_beta",
+          "kind": "FunctionDef",
+          "line": 94
+        },
+        {
+          "name": "test_invalid_inputs_fail_closed",
+          "kind": "FunctionDef",
+          "line": 109
+        },
+        {
+          "name": "test_qlib_metric_reference_preserves_distinct_return_conventions",
+          "kind": "FunctionDef",
+          "line": 124
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          "foundf",
+          "quant_strategy"
+        ],
+        "external": [
+          "__future__",
+          "inspect",
+          "math",
+          "numpy",
+          "pandas",
+          "pytest",
+          "qlib.contrib.evaluate"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 95,
+        "num_statements": 95,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "known_defects": [],
+      "technical_debt": [
+        "Maintain real assertions and platform compatibility; no production fixtures."
+      ],
+      "security_boundary": "Synthetic temporary fixtures; no external side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "NOT_APPLICABLE",
+      "source_metrics": {
+        "lines": 148,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 158
       }
     },
     {
@@ -13595,7 +15090,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -13625,6 +15121,11 @@
           "name": "test_public_policy_does_not_print_matched_sensitive_values",
           "kind": "FunctionDef",
           "line": 33
+        },
+        {
+          "name": "test_public_policy_rejects_unknown_binary_instead_of_skipping",
+          "kind": "FunctionDef",
+          "line": 39
         }
       ],
       "dependencies": {
@@ -13634,8 +15135,8 @@
         "external": []
       },
       "test_coverage": {
-        "covered_lines": 22,
-        "num_statements": 22,
+        "covered_lines": 26,
+        "num_statements": 26,
         "percent_covered": 100.0,
         "percent_covered_display": "100",
         "missing_lines": 0,
@@ -13650,16 +15151,86 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
       "source_metrics": {
-        "lines": 36,
+        "lines": 42,
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": [],
         "numeric_literals": 1
+      }
+    },
+    {
+      "file_path": "tests/test_release_evidence.py",
+      "module_responsibility": "Synthetic regression fixtures and behavior verification",
+      "public_api": [
+        {
+          "name": "test_sbom_contains_sorted_purls_and_rejects_unlocked_entries",
+          "kind": "FunctionDef",
+          "line": 14
+        },
+        {
+          "name": "test_public_export_verifier_fails_for_missing_required_files",
+          "kind": "FunctionDef",
+          "line": 26
+        },
+        {
+          "name": "test_release_provenance_hashes_actual_artifacts",
+          "kind": "FunctionDef",
+          "line": 39
+        },
+        {
+          "name": "test_export_report_does_not_claim_its_own_changing_hash",
+          "kind": "FunctionDef",
+          "line": 77
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          "scripts.generate_sbom",
+          "scripts.release_provenance",
+          "scripts.verify_public_export"
+        ],
+        "external": [
+          "__future__",
+          "hashlib",
+          "json",
+          "pytest",
+          "subprocess"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 71,
+        "num_statements": 71,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "known_defects": [],
+      "technical_debt": [
+        "Maintain real assertions and platform compatibility; no production fixtures."
+      ],
+      "security_boundary": "Synthetic temporary fixtures; no external side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "NOT_APPLICABLE",
+      "source_metrics": {
+        "lines": 89,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 13
       }
     },
     {
@@ -13669,12 +15240,12 @@
         {
           "name": "test_audit_tree_detects_cycles_coverage_and_source_metrics",
           "kind": "FunctionDef",
-          "line": 9
+          "line": 10
         },
         {
           "name": "test_audit_excludes_generated_audit_outputs",
           "kind": "FunctionDef",
-          "line": 44
+          "line": 51
         }
       ],
       "dependencies": {
@@ -13687,24 +15258,117 @@
           "subprocess"
         ]
       },
-      "test_coverage": null,
+      "test_coverage": {
+        "covered_lines": 37,
+        "num_statements": 37,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
       "known_defects": [],
       "technical_debt": [
         "Maintain real assertions and platform compatibility; no production fixtures."
       ],
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
-        "status": "UNVERIFIED",
-        "evidence": []
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
       },
-      "recommended_action": "Add focused real tests or record why verification is not applicable.",
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
       "source_metrics": {
-        "lines": 51,
+        "lines": 58,
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": [],
-        "numeric_literals": 14
+        "numeric_literals": 15
+      }
+    },
+    {
+      "file_path": "tests/test_research_protocol.py",
+      "module_responsibility": "Synthetic regression fixtures and behavior verification",
+      "public_api": [
+        {
+          "name": "test_purge_and_embargo_exclude_label_overlap_and_future_boundary",
+          "kind": "FunctionDef",
+          "line": 12
+        },
+        {
+          "name": "test_walk_forward_order_accepts_strictly_prior_training",
+          "kind": "FunctionDef",
+          "line": 24
+        },
+        {
+          "name": "test_invalid_time_splits_fail_closed",
+          "kind": "FunctionDef",
+          "line": 31
+        },
+        {
+          "name": "test_qlib_rollinggen_uses_explicit_calendar",
+          "kind": "FunctionDef",
+          "line": 41
+        },
+        {
+          "name": "test_walk_forward_engine_and_qlib_protocol_execute",
+          "kind": "FunctionDef",
+          "line": 50
+        },
+        {
+          "name": "test_label_horizon_purges_overlap_and_incomplete_training_labels",
+          "kind": "FunctionDef",
+          "line": 61
+        },
+        {
+          "name": "test_time_split_rejects_invalid_horizons_and_mixed_timezones",
+          "kind": "FunctionDef",
+          "line": 73
+        }
+      ],
+      "dependencies": {
+        "internal": [
+          "benchmarks.run_benchmark",
+          "benchmarks.walk_forward",
+          "foundf.validation"
+        ],
+        "external": [
+          "__future__",
+          "numpy",
+          "pandas",
+          "pytest"
+        ]
+      },
+      "test_coverage": {
+        "covered_lines": 55,
+        "num_statements": 55,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "known_defects": [],
+      "technical_debt": [
+        "Maintain real assertions and platform compatibility; no production fixtures."
+      ],
+      "security_boundary": "Synthetic temporary fixtures; no external side effects",
+      "numerical_correctness": {
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
+      },
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
+      "verification_status": "NOT_APPLICABLE",
+      "source_metrics": {
+        "lines": 80,
+        "long_module": false,
+        "exception_suspects": [],
+        "global_mutable_assignments": [],
+        "numeric_literals": 41
       }
     },
     {
@@ -13774,7 +15438,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -13821,17 +15486,27 @@
           "pytest"
         ]
       },
-      "test_coverage": null,
+      "test_coverage": {
+        "covered_lines": 43,
+        "num_statements": 43,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
       "known_defects": [],
       "technical_debt": [
         "Maintain real assertions and platform compatibility; no production fixtures."
       ],
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
-        "status": "UNVERIFIED",
-        "evidence": []
+        "status": "TESTED_BEHAVIOR_NOT_PROVEN",
+        "evidence": [],
+        "independent_tests": []
       },
-      "recommended_action": "Add focused real tests or record why verification is not applicable.",
+      "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
       "source_metrics": {
         "lines": 74,
@@ -13894,6 +15569,26 @@
           "name": "test_overlapping_membership_is_rejected",
           "kind": "FunctionDef",
           "line": 131
+        },
+        {
+          "name": "test_future_price_updates_do_not_change_training_snapshot",
+          "kind": "FunctionDef",
+          "line": 139
+        },
+        {
+          "name": "test_pit_execution_carries_only_explicit_suspension",
+          "kind": "FunctionDef",
+          "line": 190
+        },
+        {
+          "name": "test_pit_execution_freezes_delisted_value_after_last_available_close",
+          "kind": "FunctionDef",
+          "line": 199
+        },
+        {
+          "name": "test_pit_execution_rejects_unexplained_price_and_benchmark_gaps",
+          "kind": "FunctionDef",
+          "line": 206
         }
       ],
       "dependencies": {
@@ -13908,8 +15603,8 @@
         ]
       },
       "test_coverage": {
-        "covered_lines": 81,
-        "num_statements": 81,
+        "covered_lines": 125,
+        "num_statements": 125,
         "percent_covered": 100.0,
         "percent_covered_display": "100",
         "missing_lines": 0,
@@ -13924,16 +15619,17 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
       "source_metrics": {
-        "lines": 136,
+        "lines": 216,
         "long_module": false,
         "exception_suspects": [],
         "global_mutable_assignments": [],
-        "numeric_literals": 54
+        "numeric_literals": 106
       }
     },
     {
@@ -13981,7 +15677,8 @@
       "security_boundary": "Synthetic temporary fixtures; no external side effects",
       "numerical_correctness": {
         "status": "TESTED_BEHAVIOR_NOT_PROVEN",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add independent mathematical references and property-based boundary tests where applicable.",
       "verification_status": "NOT_APPLICABLE",
@@ -14032,7 +15729,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",
@@ -14084,7 +15782,8 @@
       "security_boundary": "Public source/configuration only; no embedded credentials or runtime side effects",
       "numerical_correctness": {
         "status": "UNVERIFIED",
-        "evidence": []
+        "evidence": [],
+        "independent_tests": []
       },
       "recommended_action": "Add focused real tests or record why verification is not applicable.",
       "verification_status": "UNVERIFIED",

@@ -2,7 +2,7 @@
 
 FoundF uses [Semantic Versioning](https://semver.org/). The initial public line is expected to be `0.1.x`: the demo is useful, but public contracts and provider coverage are not mature enough for `1.0.0`.
 
-No release is created by automation without maintainer approval.
+No release is created by automation without maintainer approval. The first candidate is `v0.1.0-alpha.1` (Python package version `0.1.0a1`); it is not a published tag until separately approved. A stable `v0.1.0` requires the same gates plus an explicit maturity review.
 
 ## Pre-release gates
 

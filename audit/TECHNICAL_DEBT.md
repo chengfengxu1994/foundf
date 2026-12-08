@@ -11,7 +11,7 @@ Generated alongside `repository_audit.json`. Counts below come from the actual A
 | Annualization | `portfolio_manager/portfolio_performance.py` annualizes from observation count | Add calendar-duration/short-history gates through a superseding API rather than silently changing historical output |
 | Deprecated lifecycle | `api/main.py` uses `on_event` startup/shutdown | Complete Issue #5 lifespan migration with startup/cancellation tests |
 | Future-date contract | `data_provider/validator.py` declares `FUTURE_GRACE_DAYS` but does not use it | Remove the dead setting or implement a reviewed grace contract and document the behavior |
-| Required exports | `scripts/export_public_snapshot.py` reports missing files but does not enforce required release files | Add an explicit required-file manifest and fail-closed verification before public staging |
+| Required exports | `scripts/export_public_snapshot.py` reports missing private-source files; `scripts/verify_public_export.py` separately enforces required public files and complete candidate allowlisting | Keep both checks in the release path; do not confuse source staging with final export certification |
 | Synthetic evidence | `foundf_demo/synthetic.py` uses weekday sessions and declared total-return semantics | Never present synthetic output as exchange, corporate-action, or strategy-performance evidence |
 
 ## Duplicate implementations
